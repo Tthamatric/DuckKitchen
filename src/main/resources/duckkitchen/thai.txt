@@ -1,0 +1,451 @@
+# Thai UI text, UTF-8: English|Thai. Longest phrases are matched first. Fish names stay English.
+Hold left mouse = hook turns toward mouse (release = keep going straight)|กดเมาส์ซ้ายค้าง = ตะขอหันตามเมาส์ (ปล่อย = พุ่งตรงต่อ)
+reel in|ม้วนกลับ
+is now level|ตอนนี้เลเวล
+orders|สั่ง
+ready yet|ยังไม่เสร็จ
+Delicious!|อร่อยมาก!
+Bite! The cable is 20% shorter|โดนกัด! สายสั้นลง 20%
+Bite! The hook is dragged away|โดนคาบ! ตะขอถูกลากไป
+Bump! Pushed back|ชน! กระเด็นกลับ
+Cable snapped! Fish caught this trip are lost|สายขาด! ปลารอบนี้หลุดหมด
+Cable left|สายเหลือ
+Catch one to learn about it|จับให้ได้ก่อนถึงจะรู้จัก
+Click the yellow parts to cut them off|คลิกส่วนสีเหลืองเพื่อตัดออก
+Easy! You are dragging too fast|เบาหน่อย! ลากเร็วเกินไป
+E Enter kitchen|E เข้าครัว
+E Scale fish|E เตรียมปลา
+Space Go fishing|Space ออกตกปลา
+E Serve|E เสิร์ฟ
+E Tackle shop|E ร้านอุปกรณ์
+E Take order|E รับออเดอร์
+E Talk|E คุย
+Fish ready, cook in the kitchen|ปลาพร้อมแล้ว ไปทำที่ครัว
+Fish in bucket|ปลาในถัง
+Left in bucket|เหลือในถัง
+Prepared fish|ปลาที่เตรียมแล้ว
+Grab each worm and pull it out|จับหนอนแล้วดึงออก
+Hit the bottom! Lift the hook|ถึงพื้นแล้ว! ยกตะขอขึ้น
+Hold and drag over the fish, not too fast|กดค้างแล้วลากบนตัวปลา อย่าเร็วเกิน
+Hold on the sac, let go in the green|กดค้างที่ถุง ปล่อยตอนแถบเขียว
+Hold the mouse and drag all over|กดเมาส์ค้างแล้วลากให้ทั่ว
+Esc back|Esc กลับ
+Ink!|โดนหมึก!
+It burst! Let go sooner|แตกซะแล้ว! ปล่อยให้เร็วกว่านี้
+Not enough fish for|ยังไม่มีปลาที่เตรียมไว้สำหรับ
+Not enough money yet|เงินยังไม่พอ
+Pick a tool first|เลือกเครื่องมือก่อน
+Pick a tool on the left|เลือกเครื่องมือทางซ้าย
+Rain! Fish rise near the surface and swim faster|ฝนตก! ปลาขึ้นมาตื้นและว่ายเร็วขึ้น
+Ready to serve|พร้อมเสิร์ฟ
+Reeling in...|กำลังม้วนสาย...
+Sell it once to write it down|ขายสักครั้งถึงจะจดได้
+Serve them once to meet them|เสิร์ฟสักครั้งถึงจะรู้จัก
+Storage is full, cook something first|ที่เก็บเต็ม ไปทำอาหารก่อน
+Storage is full|ที่เก็บเต็ม
+The bucket is full, press R to reel in|ถังเต็ม กด R ม้วนกลับ
+The plates are full, serve first|จานเต็ม ไปเสิร์ฟก่อน
+Storage is full, throw a fish away or cook first|ที่เก็บปลาเต็ม ทำอาหาร หรือทิ้งปลาก่อน
+No fish to scale yet|ยังไม่มีปลาในถัง
+This one does not need the|ตัวนี้ไม่ต้องใช้
+Walk to the boat first|เดินไปที่เรือก่อน
+THIS WILL RESET YOUR SAVED GAME|เซฟเดิมจะถูกลบ
+QUIT THE GAME?|ออกจากเกม?
+NAME YOUR SHOP|ตั้งชื่อร้าน
+NEW GAME|เริ่มใหม่
+SHIPWRECK BAY|อ่าวเรืออับปาง
+GLOWING DEEP|ทะเลลึกเรืองแสง
+CORAL ISLAND|เกาะปะการัง
+Small fish|ปลาเล็ก
+Medium fish|ปลากลาง
+Slender fish|ปลาตัวยาว
+Squid and shellfish|หมึกและหอย
+Shrimp and crab|กุ้งและปู
+Large fish|ปลาใหญ่
+Cat|แมว
+Capybara|คาปิบาร่า
+Otter|นาก
+Panda|แพนด้า
+Shiba|ชิบะ
+Rabbit|กระต่าย
+Penguin|เพนกวิน
+Frog|กบ
+Bear|หมี
+Tackle Shop|ร้านอุปกรณ์
+TACKLE|อุปกรณ์
+Damage per hit|ความแรงต่อครั้ง
+Turning speed|ความเร็วในการเลี้ยว
+Length of the line|ความยาวสาย
+Fish it holds|เก็บปลาได้
+Fish box|กระบะปลา
+Hook|ตะขอ
+Rod|คันเบ็ด
+Cable|สายเบ็ด
+Buy|ซื้อ
+Max|สูงสุด
+Level|เลเวล
+Customers|ลูกค้า
+Food|อาหาร
+Books|สมุด
+Close|ปิด
+Caught|จับได้
+Dish price|ราคาจาน
+Served|เสิร์ฟแล้ว
+Sold|ขายแล้ว
+Needs|ต้องใช้
+Price|ราคา
+Prepare|เตรียม
+Prepared|ปลาพร้อม
+Dishes|จานอาหาร
+Depth|ลึก
+Day|วันที่
+Morning|เช้า
+Noon|เที่ยง
+Evening|เย็น
+Night|กลางคืน
+Scaler|ที่ขอดเกล็ด
+Knife|มีด
+Tweezers|แหนบ
+Shears|กรรไกร
+Extractor|ที่รีด
+SETTINGS|ตั้งค่า
+LANGUAGE|ภาษา
+MUSIC|เพลง
+SOUND|เสียง
+PLACE|สถานที่
+PAUSED|หยุดพัก
+RESUME|เล่นต่อ
+PLAY|เล่น
+QUIT|ออก
+BACK|กลับ
+START|เริ่ม
+YES|ใช่
+NO|ไม่
+Fish|ปลา
+m|ม.
+slots|ช่อง
+Drag the knife along the dashed lines|ลากมีดตามเส้นประ
+Pull the dark vein out gently|ดึงเส้นดำออกเบาๆ
+Pull the shell bits out gently|คีบเศษเปลือกออกเบาๆ
+Grab a worm when it pops out and pull gently|คีบหนอนตอนที่มันโผล่ แล้วดึงเบาๆ
+Missed! Wait for it to come out|พลาด! รอให้มันโผล่ก่อน
+Missed!|พลาด!
+It snapped! Pull gently|ขาด! ดึงเบาๆ หน่อย
+Easy! Stay on the line|ใจเย็น! ลากตามเส้น
+scraps|เศษ
+garnish|แต่งจาน
+Snip on the flashing line|ตัดตามเส้นประที่กะพริบ
+Use the shears first|ต้องใช้กรรไกรก่อน
+Pull the gills out gently|ดึงเหงือกออกเบาๆ
+Pull the clear pen out gently|ดึงแกนใสออกเบาๆ
+Pull the cuttlebone out gently|ดึงกระดองในตัวออกเบาๆ
+Snip!|ฉับ!
+Sashimi|ซาชิมิ
+Boil|ต้ม
+Grill|ย่าง
+Fry|ทอด
+Wasabi|วาซาบิ
+Soy|โชยุ
+Arrange it|จัดจาน
+Add wasabi|ใส่วาซาบิ
+Add soy sauce|ใส่โชยุ
+Add seafood dip|ใส่น้ำจิ้มซีฟู้ด
+Add ponzu|ใส่พอนสึ
+Add lemon|บีบมะนาว
+Seafood|ซีฟู้ด
+Ponzu|พอนสึ
+Lemon|มะนาว
+Drag the knife down a dashed line|ลากมีดลงตามเส้นประ
+Carry each piece to the plate|คีบทีละชิ้นไปวางบนจาน
+Now the next fish|ต่อด้วยปลาตัวถัดไป
+Now the wasabi|ต่อไปใส่วาซาบิ
+Now the soy sauce|ต่อไปใส่โชยุ
+Now the seafood dip|ต่อไปใส่น้ำจิ้มซีฟู้ด
+Now the ponzu|ต่อไปใส่พอนสึ
+Now the lemon|ต่อไปบีบมะนาว
+Not on the fish|ห้ามวางทับปลา
+Too sour! Squeeze again|เปรี้ยวไป! บีบใหม่
+Put it on the plate|วางลงบนจาน
+A little more|รินอีกนิด
+Too much! Pour again|ล้นแล้ว! รินใหม่
+Perfect!|เยี่ยม!
+Done!|เสร็จแล้ว!
+Soup|ซุป
+Pick a fish|เลือกปลา
+Click a fish to cook it|คลิกปลาเพื่อเริ่มทำ
+No order yet, take one at the counter|ยังไม่มีออเดอร์ ไปรับที่เคาน์เตอร์ก่อน
+No prepared fish yet|ยังไม่มีปลาที่เตรียมแล้ว
+Nobody ordered|ยังไม่มีใครสั่ง
+Not on the menu yet|ยังไม่เปิดเมนูนี้
+Click the cross again to throw it away|กดกากบาทอีกครั้งเพื่อทิ้ง
+Cook|ทำ
+Cut off the stalk, then slice|ตัดขั้วออก แล้วหั่น
+Cut off the stem, then slice|ตัดจุกออก แล้วหั่น
+Cut off the leaves, then slice|ตัดใบออก แล้วหั่น
+Cut off the root, then chop|ตัดรากออก แล้วสับ
+Chop the chili|หั่นพริก
+Chop the tomato|หั่นมะเขือเทศ
+Chop the carrot|หั่นแครอท
+Chop the bok choy|หั่นผักกวางตุ้ง
+Into the pot|ใส่ลงหม้อ
+Add veggies|ใส่ผัก
+Add salt|ใส่เกลือ
+Stir the soup|คนซุป
+Drop each piece in the pot|หย่อนปลาลงหม้อทีละชิ้น
+Now the vegetables|ต่อไปใส่ผัก
+Pick them up and drop them in|คีบผักไปหย่อนลงหม้อ
+Put it in the pot|ใส่ลงในหม้อ
+Hold and stir|กดค้างแล้วคน
+Stir a little more|คนอีกนิด
+Overcooked! Stir again|เละแล้ว! คนใหม่
+Chili|พริก
+Tomato|มะเขือเทศ
+Carrot|แครอท
+Bok choy|กวางตุ้ง
+VEG|ผัก
+SALT|เกลือ
+No fish for this dish|ไม่มีปลาที่ทำเมนูนี้ได้
+Fry|ทอด
+Cut it into four pieces|หั่นให้ได้ 4 ชิ้น
+Cut off the heads|ตัดหัวกุ้ง
+Trim off the joints|ตัดข้อปูออก
+Click each piece to turn it in the flour|คลิกแต่ละชิ้นเพื่อพลิกคลุกแป้ง
+Rub each piece in the flour|คลุกแป้งให้ทั่ว
+Now drag the pitcher over the bowl and pour it all|ลากเหยือกไปเหนือชาม แล้วเทให้หมด
+Stir in circles, stop in the green|คนเป็นวง หยุดในช่องเขียว
+Too much! The batter is heavy|คนมากไป แป้งเหนียว
+Dip a piece, then drop it in the oil|จุ่มแป้งชุบ แล้วหย่อนลงน้ำมัน
+Dip it in the batter first|จุ่มแป้งชุบก่อน
+Click to turn it over, drag it to the basket when golden|คลิกเพื่อพลิก เหลืองแล้วลากไปตะกร้า
+SMOOTH!|เนียนแล้ว!
+PERFECT x|เยี่ยม x
+BURNT...|ไหม้แล้ว...
+STILL RAW|ยังดิบ
+TOO DARK|เข้มไป
+Flour them|คลุกแป้ง
+Pour the water|เทน้ำ
+Mix the batter|ผสมแป้งชุบ
+Fry them|ลงทอด
+Seaweed flakes|โรยผงสาหร่าย
+Pour the sauce|เทซอส
+Take the sauce and fill the cup|กดแท็บซอส แล้วเทใส่ถ้วย
+NORI|สาหร่าย
+SAUCE|ซอส
+Tom Yum|ต้มยำ
+Kaeng Som|แกงส้ม
+Miso Soup|ซุปมิโสะ
+Clear Soup|ต้มใส
+Cream Soup|ซุปครีม
+Soy Hotpot|หม้อไฟโชยุ
+Maeuntang|แมอุนทัง
+Herbal Stew|ตุ๋นยาจีน
+Sesame Oil|น้ำมันงา
+SESAME|งา
+Put it together|ประกอบจาน
+Not that one yet|ยังไม่ถึงอันนั้น
+Bottom bun|ขนมปังล่าง
+Top bun|ขนมปังบน
+Lettuce|ผักกาด
+Fried fish|ปลาทอด
+Cheese|ชีส
+Tortillas|แผ่นแป้ง
+Fold over|พับแป้ง
+Rice|ข้าว
+Greens|ผักใบ
+Pickles|ผักดอง
+Egg yolk|ไข่แดง
+Chives|ต้นหอม
+Cabbage|กะหล่ำ
+Brown sauce|ซอสคัตสึ
+Chips|เฟรนช์ฟรายส์
+Tartar dip|ทาร์ทาร์
+Egg|ไข่
+Oysters|หอยนางรม
+Red sauce|ซอสพริก
+Click what goes on next|คลิกของชิ้นต่อไปตามลำดับ
+Click each hole: batter, octopus, then scallion|คลิกแต่ละหลุม: แป้ง หมึกสาย แล้วต้นหอม
+Cut it into cubes|หั่นเป็นก้อนลูกเต๋า
+Trim the end, then slice|ตัดปลายออก แล้วหั่นแว่น
+Cut it into long strips|หั่นเป็นเส้นยาว
+Cut it into long chips|หั่นเป็นแท่งยาว
+Now the rest of the pot|ใส่ของที่เหลือลงหม้อ
+Now the fish sauce, three shakes|ใส่น้ำปลา สามครั้ง
+Now the curry paste, three shakes|ใส่พริกแกง สามครั้ง
+Now the miso, three shakes|ใส่มิโสะ สามครั้ง
+Now the milk, three shakes|ใส่นม สามครั้ง
+Now the soy sauce, three shakes|ใส่โชยุ สามครั้ง
+Now the chili paste, three shakes|ใส่พริกเกาหลี สามครั้ง
+Fill the pot|ใส่ของลงหม้อ
+Season it|ปรุงรส
+Takoyaki pan|กระทะทาโกะยากิ
+Takoyaki|ทาโกะยากิ
+Chop the|หั่น
+Pick the goji berries|เด็ดเก๋ากี้
+Lemongrass|ตะไคร้
+Lime leaf|ใบมะกรูด
+Mushroom|เห็ดฟาง
+Chili sauce|น้ำจิ้มพริก
+Morning glory|ผักบุ้ง
+Cauliflower|ดอกกะหล่ำ
+Shallot|หอมแดง
+Tofu|เต้าหู้
+Wakame|สาหร่ายวากาเมะ
+Scallion|ต้นหอม
+Daikon|หัวไชเท้า
+Celery|ขึ้นฉ่าย
+Ginger|ขิง
+Potato|มันฝรั่ง
+Onion|หอมใหญ่
+Parsley|พาร์สลีย์
+Leek|ต้นกระเทียม
+Shiitake|เห็ดหอม
+Napa cabbage|ผักกาดขาว
+Crown daisy|ตั้งโอ๋
+Ginseng|โสม
+Goji berries|เก๋ากี้
+Jujube|พุทราจีน
+Cucumber|แตงกวา
+Paper cone|กรวยกระดาษ
+Dip|น้ำจิ้ม
+Cream sauce|ซอสครีม
+Mayonnaise|มายองเนส
+Bamboo cup|กระบอกไผ่
+Banana leaf|ใบตอง
+Paper|กระดาษรอง
+CURRY|พริกแกง
+MISO|มิโสะ
+MILK|นม
+SOY|โชยุ
+PASTE|พริกเกาหลี
+Chop the lemon|หั่นมะนาว
+Now lay a slice of lemon on the plate|วางมะนาวฝานลงบนจาน
+Spilled! Mind where you pour|หกแล้ว! เทให้ตรง
+You forgot the batter!|ลืมชุบแป้ง!
+Chips take no batter!|เฟรนช์ฟรายไม่ต้องชุบแป้ง!
+Stir slowly, clockwise, without stopping|คนช้าๆ ตามเข็มนาฬิกา อย่าหยุด
+Slower!|ช้าลง!
+The other way, clockwise!|ผิดทาง คนตามเข็มนาฬิกา!
+Keep stirring!|อย่าหยุดคน!
+Fish sauce|น้ำปลา
+Gochujang|โคชูจัง
+Finished dish|จานที่เสร็จแล้ว
+Top|บนสุด
+Bottom|ล่างสุด
+Seats|เก้าอี้
+Fish book|สมุดปลา
+Guest book|สมุดลูกค้า
+Food book|สมุดอาหาร
+Guests|ลูกค้า
+Looks|ลาย
+Paid|จ่ายแล้ว
+Best|ดีสุด
+Top guest|ขาประจำ
+Earned|รายได้
+Favourite|ของโปรด
+Fun fact|รู้ไว้ใช่ว่า
+Story|เรื่องเล่า
+Dugong|พยูน
+Fox|จิ้งจอก
+Hamster|แฮมสเตอร์
+Coins|เหรียญ
+Pearl|ไข่มุก
+Black pearl|ไข่มุกดำ
+Gem|อัญมณี
+Crown|มงกุฎ
+# shop cards
+Catch faster!|จับได้ไวขึ้น!
+The hook|ตะขอ
+Dodge rocks!|หลบหินได้ไว
+New fish!|เจอปลาใหม่!
+Fewer trips!|กักตุนได้เยอะ!
+at once|ได้มากขึ้น
+Sell more!|ขายได้มากขึ้น!
+# what the shop cards say
+A sharper hook: each hit|ตะขอคมขึ้น ชนปลาครั้งเดียว
+takes more health away,|ลดเลือดปลาได้มากกว่าเดิม
+so big fish tire sooner|ปลาตัวใหญ่ติดเบ็ดได้เร็วขึ้น
+The hook follows faster,|ตะขอเลี้ยวตามเมาส์ได้ไวขึ้น
+easier to dodge danger|หลบหินและปลาอันตรายง่ายขึ้น
+and to come round again|วกกลับไปชนซ้ำได้ทัน
+A longer line:|สายยาวขึ้น
+the hook dives deeper,|ตะขอดำลงได้ลึกกว่าเดิม
+you find more kinds of fish|สำรวจพบปลาได้หลากหลายขึ้น
+Two places hold more:|เก็บปลาได้มากขึ้นทั้งสองที่
+fish you have caught|ปลาที่ตกได้ในถัง
+and fish you have prepared|และปลาที่เตรียมแล้วในครัว
+One more chair at the bar:|เพิ่มเก้าอี้หน้าเคาน์เตอร์
+more guests can wait,|ลูกค้านั่งรอพร้อมกันได้มากขึ้น
+more orders to pick from|มีออเดอร์ให้เลือกทำเยอะขึ้น
+Hit damage|แรงต่อการชน
+Turn speed|ความเร็วเลี้ยว
+Line length|ความยาวสาย
+In the bucket|ถังตกปลา
+Number of chairs|จำนวนเก้าอี้
+Cleaned fish|ปลาเตรียมแล้ว
+pcs|ตัว
+# the bin on the preparing screen
+Throw it away?|ทิ้งตัวนี้เลยไหม
+Click or press X again = yes|คลิกหรือกด X อีกที = ทิ้ง
+Slice it, all of it is used|หั่นได้เลย ใช้ได้ทั้งหมด
+Drag the brush over the shell until it is clean|ลากแปรงถูเปลือกจนสะอาด
+Slide the knife along the seam to pry it open|ลากมีดตามรอยต่อเพื่องัดเปลือกให้เปิด
+Click each berry to pick it off|คลิกเด็ดเก๋ากี้ทีละเม็ด
+Click the salt, then shake it over the pot three times|คลิกขวดเกลือ แล้วเหยาะเหนือหม้อ 3 ครั้ง
+Click the tub for a spoonful, then click the pot|คลิกกระปุกเพื่อตัก แล้วคลิกที่หม้อ
+Take the bottle and hold it over the pot|หยิบขวด แล้วกดค้างเหนือหม้อ
+Take the bottle and hold it over the dish|หยิบขวด แล้วกดค้างเหนือถ้วย
+Take the bottle and hold it over the cup|หยิบขวด แล้วกดค้างเหนือถ้วย
+Bring the bottle over the dish|เลื่อนขวดไปเหนือถ้วยก่อน
+Bring the bottle over the pot|เลื่อนขวดไปเหนือหม้อก่อน
+Bring the bottle over the cup|เลื่อนขวดไปเหนือถ้วยก่อน
+Tom yum powder|ผงต้มยำ
+TOM YUM|ต้มยำ
+Slide the knife along the lines to free it from the shell|ลากมีดตามเส้น แกะเนื้อออกจากเปลือก
+# grilling
+Grilled fish|ปลาย่าง
+Plate|จาน
+Tray|ถาด
+Board|เขียง
+Box|กล่อง
+Slate|แผ่นหิน
+Foil|ฟอยล์
+Pepper|พริกไทยดำ
+Garlic cheese|ชีสกระเทียม
+Garlic butter|เนยกระเทียม
+Miso glaze|ซอสมิโสะ
+Honey soy glaze|ซอสน้ำผึ้งซีอิ๊ว
+Kabayaki sauce|ซอสคาบายากิ
+Seafood sauce|ซอสซีฟู้ด
+Mala sauce|ซอสหม่าล่า
+Gochujang sauce|ซอสโคชูจัง
+BBQ sauce|ซอสบาร์บีคิว
+Pineapple|สับปะรด
+Click or press SPACE to stop the marker in the green|คลิกหรือกด SPACE เพื่อหยุดตัวชี้ในช่องสีเขียว
+Put the plate together, bottom first|ประกอบจาน เริ่มจากชั้นล่างสุด
+Bring the bottle over the plate, then hold|เลื่อนขวดไปเหนือจานก่อน แล้วกดค้าง
+Hold the mouse over the plate to pour, let go in the green|กดเมาส์ค้างเหนือจานเพื่อริน ปล่อยเมื่อถึงช่องเขียว
+A bit more|อีกนิด
+TOO RAW|ดิบไป
+BURNT!|ไหม้!
+GOOD|ดี
+Cut it into 3 pieces|หั่นให้ได้ 3 ชิ้น
+Chop the pineapple|หั่นสับปะรด
+Chop the onion|หั่นหัวหอม
+Chop the ginger|หั่นขิง
+Chop the scallion|หั่นต้นหอม
+Basket|ตะกร้า
+Chilli salt|เกลือพริก
+Opened|เปิดแล้ว
+Chance|โอกาส
+Worth|มูลค่า
+Open one to learn about it|เปิดให้ได้ก่อนถึงจะรู้จัก
+
+Cut it into 2 pieces|หั่นให้ได้ 2 ชิ้น
+Cut the|หั่น
+TURN |พลิกครั้งที่ 
+PIECE |ชิ้นที่ 
+  SIDE |  ด้านที่ 
+PERFECT!|เยี่ยม!
++3 meat|+3 เนื้อ
++5 meat|+5 เนื้อ
+Treasure chest|หีบสมบัติ

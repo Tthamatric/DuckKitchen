@@ -1,0 +1,7 @@
+Music (both CC0 / public domain, by Pro Sensory, from OpenGameArt.org
+collection "CC0 - Calm / Relaxing Music"):
+
+town3.mp3  - "Town 3"  https://opengameart.org/content/town-3  (title screen)
+happy.mp3  - "Happy"    https://opengameart.org/content/happy   (gameplay)
+
+Downloaded 9 Dec 2026. CC0 needs no credit; listed here for traceability.
