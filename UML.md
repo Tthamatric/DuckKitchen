@@ -4,7 +4,7 @@
 
 ---
 
-## 1. ภาพรวมความสัมพันธ์ระดับระบบ (High-Level Domain Overview)
+## 1. โครงสร้างหลักของระบบ (Core Architecture Overview)
 
 ```mermaid
 classDiagram
