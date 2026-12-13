@@ -1,6 +1,7 @@
-# DuckKitchen — Organized Javadoc Reference
+DuckKitchen — Javadoc Summary
 
 > [!NOTE]
+> Organized Javadoc Reference
 > สร้างจากซอร์สโค้ดใน `DuckKitchen-1-with-sources_(1).jar` (14 packages, 157 types) โดยจัดกลุ่มตามโครงสร้างสถาปัตยกรรม 4 ชั้น และสร้างเว็บไซต์ **HTML Javadoc** ครบชุดพร้อมใช้งาน
 
 - **HTML Javadoc (เปิดดูในเบราว์เซอร์):** [index.html](file:///C:/Users/ADMIN/.gemini/antigravity/scratch/DuckKitchen/DuckKitchen-Javadoc/index.html)
