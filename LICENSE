@@ -1,0 +1,17 @@
+Copyright (c) 2026 Tthamatric and twokja. All rights reserved.
+
+You may download and play DuckKitchen and read its source code for personal,
+educational and evaluation purposes.
+
+You may not copy, modify, redistribute or sell the code or the artwork, or
+submit any part of it as your own work, without written permission from the
+copyright holders.
+
+The software is provided "as is", without warranty of any kind.
+
+Third-party material keeps its own license:
+  - Athiti font: SIL Open Font License, see
+    src/main/resources/duckkitchen/Athiti-OFL.txt
+  - Music "Town 3" and "Happy" by Pro Sensory: CC0, see
+    src/main/resources/audio/CREDITS.txt
+  - OpenJFX: GPL version 2 with the Classpath Exception

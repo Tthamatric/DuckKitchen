@@ -2,54 +2,60 @@
 
 เกม 2D แนวชิลล์ ตกปลาและเปิดร้านทำอาหาร พัฒนาด้วย **Java 25**, **JavaFX** และ **Gradle**
 
----
+*A cozy 2D fishing and cooking game, built with Java 25 and JavaFX.*
 
-## ความต้องการของระบบ (Requirements)
-
-- **Java 25+** (JDK 25)
-- รองรับ **Windows (x64)** และ **macOS (Apple Silicon)**
+สร้างโดย [Tthamatric](https://github.com/Tthamatric) และ [twokja](https://github.com/twokja)
 
 ---
 
-## วิธีการรันเกม (How to Run)
+## โหลดมาเล่น
 
-เลือกวิธีใดวิธีหนึ่งตามต้องการได้เลย:
+ใช้ได้บน **Windows (x64)** และ **macOS (Apple Silicon: M1 ขึ้นไป)** Mac ชิป Intel ยังไม่รองรับ
 
-### Option A: รันจากไฟล์ [`DuckKitchen.jar`](DuckKitchen.jar) ทันที *(แนะนำสำหรับเปิดเล่นเลย)*
-
-ตัวเกมแพ็กเป็น Fat JAR (รวม JavaFX มาในไฟล์เดียวแล้ว) สามารถดาวน์โหลดหรือ clone โปรเจกต์แล้วรันคำสั่งนี้ได้ทันที:
+1. ติดตั้ง **Java 25** จาก [adoptium.net](https://adoptium.net/temurin/releases/?version=25) (เลือก JDK 25)
+2. ดาวน์โหลด `DuckKitchen-1-with-sources.jar` จากหน้า [Releases](../../releases/latest)
+3. เปิด Terminal (Windows: PowerShell) ในโฟลเดอร์ที่โหลดมา แล้วรัน
 
 ```bash
-java -jar DuckKitchen.jar
+java -jar DuckKitchen-1-with-sources.jar
 ```
 
-*(หรือดับเบิลคลิกที่ไฟล์ `DuckKitchen.jar` ได้เลย ถ้าเครื่องผูกไฟล์ `.jar` ไว้กับ Java 25+ แล้ว)*
+หรือดับเบิลคลิกไฟล์ก็ได้ ถ้าเครื่องผูกไฟล์ `.jar` กับ Java 25 ไว้แล้ว
+ถ้ามีคำเตือน `Unsupported JavaFX configuration` ให้ข้ามได้ เกมรันได้ตามปกติ
 
----
+เกมเซฟอัตโนมัติไว้ที่โฟลเดอร์ `.duckkitchen` ในโฮมของผู้ใช้
 
-### Option B: รันและเทสต์จากซอร์สโค้ดผ่าน Gradle *(สำหรับรันโค้ด / พัฒนาต่อ)*
+## รันจากซอร์สโค้ด
 
-**Windows (PowerShell / CMD):**
-```powershell
-.\gradlew.bat run      # เปิดเล่นเกม
-.\gradlew.bat test     # รัน JUnit 5 tests ทั้งหมด
-.\gradlew.bat jar      # Build ไฟล์ .jar ใหม่ไว้ที่ build/libs/
-```
+ต้องมี JDK 25
 
-**macOS / Linux:**
-```bash
-./gradlew run          # เปิดเล่นเกม
-./gradlew test         # รัน JUnit 5 tests ทั้งหมด
-./gradlew jar          # Build ไฟล์ .jar ใหม่ไว้ที่ build/libs/
-```
+| | macOS | Windows |
+|---|---|---|
+| เล่นเกม | `./gradlew run` | `.\gradlew.bat run` |
+| รันเทสต์ (JUnit 5) | `./gradlew test` | `.\gradlew.bat test` |
+| สร้างไฟล์ `.jar` ที่ `build/libs/` | `./gradlew jar` | `.\gradlew.bat jar` |
 
-> **กรณีเปิดผ่าน IDE (IntelliJ IDEA / Eclipse / VS Code):**  
-> ให้กด Run ที่ไฟล์ `src/main/java/duckkitchen/Launcher.java` หรือสั่งผ่านแถบ Gradle (`Tasks -> application -> run`) **ห้ามกด Run ที่ `Main.java` โดยตรง**
+ใน IDE ให้รันที่ `duckkitchen.Launcher` ไม่ใช่ `Main`
 
----
+## วิธีเล่น
 
-## ปุ่มควบคุมในเกม (Controls)
+- **ท่าเรือ:** `A` / `D` เดิน, `E` ใช้จุดตรงหน้า (เข้าครัว, ร้านอุปกรณ์, เสิร์ฟลูกค้า), `Space` ที่เรือเพื่อตกปลา, `B` เปิดสมุด, `Esc` หยุดและตั้งค่า
+- **ตกปลา:** คลิกซ้ายค้างเพื่อบังคับตะขอ, `R` ม้วนสายกลับ
+- **เตรียมปลาและทำอาหาร:** ใช้เมาส์ขูดเกล็ด หั่น ตัด คีบ คน ทอด ต้ม ย่าง และจัดจาน ยิ่งพลาดน้อยยิ่งได้ดาวและราคาดี
+- หน้าต่างปรับขนาดได้ เปลี่ยนภาษาไทย/อังกฤษได้ที่ Settings
 
-- **บนท่าเรือ (Dock):** `A` / `D` เดินซ้าย–ขวา, `E` ใช้งานจุดตรงหน้า (เข้าครัว, ร้านอุปกรณ์, เสิร์ฟลูกค้า), `Space` ที่เรือเพื่อออกตกปลา, `B` เปิดสมุดบันทึก (ปลา / ลูกค้า / อาหาร), `Esc` หยุดเกมและตั้งค่า (เปลี่ยนภาษา ไทย/อังกฤษ)
-- **ตอนตกปลา (Fishing):** คลิกเมาส์ซ้ายค้างเพื่อบังคับทิศทางตะขอ, กด `R` เพื่อม้วนสายกลับ
-- **เตรียมปลา & ทำอาหาร:** ใช้เมาส์ขูดเกล็ด หั่น ตัด คีบ คน ผัด/ทอด/ต้ม/ย่าง และจัดจานเสิร์ฟลูกค้า
+## โครงสร้าง
+
+- `src/main/java/duckkitchen/logic`: กติกาของเกม ไม่ขึ้นกับ JavaFX
+- `src/main/java/duckkitchen/ui`: หน้าจอและภาพ pixel art ที่วาดด้วยโค้ด
+- [UML.md](UML.md) และ [docs/](docs/): แผนภาพคลาสและเอกสารออกแบบ
+
+## เครดิต
+
+- เพลง "Town 3" และ "Happy" โดย Pro Sensory จาก OpenGameArt.org (CC0)
+- ฟอนต์ [Athiti](src/main/resources/duckkitchen/Athiti-OFL.txt) (SIL Open Font License)
+- [OpenJFX](https://openjfx.io) (GPL v2 with Classpath Exception)
+
+## License
+
+© 2026 Tthamatric และ twokja สงวนลิขสิทธิ์ ดู [LICENSE](LICENSE)

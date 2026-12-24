@@ -58,6 +58,15 @@ public class Main extends Application implements Navigator {
         }
     }
 
+    /** @return how many times the 960 x 540 picture fits inside a window of this size */
+    static double fit(double width, double height) {
+        return Math.min(width / BaseScreen.WIDTH, height / BaseScreen.HEIGHT);
+    }
+
+    private static double unscaled(Canvas canvas, double position) {
+        return position * BaseScreen.WIDTH / canvas.getWidth();
+    }
+
     @Override
     public void start(Stage stage) {
         GameSave save = GameSave.read(SAVE_FILE).orElse(null);
@@ -73,14 +82,30 @@ public class Main extends Application implements Navigator {
         }
         begin(save);
         Canvas canvas = new Canvas(BaseScreen.WIDTH, BaseScreen.HEIGHT);
-        Scene scene = new Scene(new StackPane(canvas), BaseScreen.WIDTH, BaseScreen.HEIGHT);
+        StackPane root = new StackPane(canvas);
+        root.setStyle("-fx-background-color: black;");
+        root.setMinSize(0, 0); // or the window could grow but never shrink back
+        Scene scene = new Scene(root, BaseScreen.WIDTH, BaseScreen.HEIGHT);
+        // the picture grows with the window and keeps its shape; black fills the rest
+        Runnable resize = () -> {
+            double scale = fit(scene.getWidth(), scene.getHeight());
+            canvas.setWidth(BaseScreen.WIDTH * scale);
+            canvas.setHeight(BaseScreen.HEIGHT * scale);
+        };
+        scene.widthProperty().addListener(observed -> resize.run());
+        scene.heightProperty().addListener(observed -> resize.run());
         scene.setOnKeyPressed(event -> screen.keyPressed(event.getCode()));
         scene.setOnKeyReleased(event -> screen.keyReleased(event.getCode()));
         canvas.setOnScroll(event -> screen.mouseScrolled(event.getDeltaY()));
-        canvas.setOnMouseMoved(event -> screen.mouseMoved(event.getX(), event.getY()));
-        canvas.setOnMousePressed(event -> screen.mousePressed(event.getX(), event.getY()));
-        canvas.setOnMouseDragged(event -> screen.mouseDragged(event.getX(), event.getY()));
-        canvas.setOnMouseReleased(event -> screen.mouseReleased(event.getX(), event.getY()));
+        // screens work in 960 x 540, whatever size the window is
+        canvas.setOnMouseMoved(event -> screen.mouseMoved(
+                unscaled(canvas, event.getX()), unscaled(canvas, event.getY())));
+        canvas.setOnMousePressed(event -> screen.mousePressed(
+                unscaled(canvas, event.getX()), unscaled(canvas, event.getY())));
+        canvas.setOnMouseDragged(event -> screen.mouseDragged(
+                unscaled(canvas, event.getX()), unscaled(canvas, event.getY())));
+        canvas.setOnMouseReleased(event -> screen.mouseReleased(
+                unscaled(canvas, event.getX()), unscaled(canvas, event.getY())));
 
         GraphicsContext graphics = canvas.getGraphicsContext2D();
         graphics.setImageSmoothing(false);
@@ -103,7 +128,11 @@ public class Main extends Application implements Navigator {
                     saveGame();
                     unsaved = 0;
                 }
+                double scale = canvas.getWidth() / BaseScreen.WIDTH;
+                graphics.save();
+                graphics.scale(scale, scale);
                 screen.render(graphics);
+                graphics.restore();
                 scene.setCursor(screen.hidesCursor() ? Cursor.NONE : Cursor.DEFAULT);
             }
         }.start();
@@ -111,7 +140,8 @@ public class Main extends Application implements Navigator {
         Audio.play(Audio.Track.TOWN);
         stage.setTitle("DuckKitchen");
         stage.setScene(scene);
-        stage.setResizable(false);
+        stage.setMinWidth(BaseScreen.WIDTH / 2);
+        stage.setMinHeight(BaseScreen.HEIGHT / 2);
         stage.show();
     }
 

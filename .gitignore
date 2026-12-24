@@ -1,24 +1,9 @@
-# Gradle
 .gradle/
 build/
 dist/
-
-# IDE
+out/
 .idea/
 *.iml
-*.ipr
-*.iws
-.vscode/
-.settings/
-.classpath
-.project
-bin/
-out/
-
-# OS
 .DS_Store
-Thumbs.db
-
-# Compiled / packaged artifacts
-*.class
-*.log
+demo/
+src.zip
