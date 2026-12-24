@@ -6,6 +6,14 @@
 
 สร้างโดย [Tthamatric](https://github.com/Tthamatric) และ [twokja](https://github.com/twokja)
 
+![ภาพตัวอย่างการเล่น](media/gameplay.gif)
+
+| ท่าเรือ | ตกปลา |
+|---|---|
+| ![ท่าเรือและร้าน](media/dock.png) | ![ตกปลาใต้น้ำ](media/fishing.png) |
+| **เตรียมปลา** | **ทำอาหาร** |
+| ![เตรียมปลาบนเขียง](media/prep.png) | ![ทำซาชิมิ](media/cooking.png) |
+
 ---
 
 ## โหลดมาเล่น
