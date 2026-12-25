@@ -21,11 +21,11 @@
 ใช้ได้บน **Windows (x64)** และ **macOS (Apple Silicon: M1 ขึ้นไป)** Mac ชิป Intel ยังไม่รองรับ
 
 1. ติดตั้ง **Java 25** จาก [adoptium.net](https://adoptium.net/temurin/releases/?version=25) (เลือก JDK 25)
-2. ดาวน์โหลด `DuckKitchen-1-with-sources.jar` จากหน้า [Releases](../../releases/latest)
+2. ดาวน์โหลด `DuckKitchen.jar` จากหน้า [Releases](../../releases/latest)
 3. เปิด Terminal (Windows: PowerShell) ในโฟลเดอร์ที่โหลดมา แล้วรัน
 
 ```bash
-java -jar DuckKitchen-1-with-sources.jar
+java -jar DuckKitchen.jar
 ```
 
 หรือดับเบิลคลิกไฟล์ก็ได้ ถ้าเครื่องผูกไฟล์ `.jar` กับ Java 25 ไว้แล้ว

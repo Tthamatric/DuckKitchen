@@ -66,8 +66,18 @@ final class CoralTitleArt {
         sprite(g, "pink coral", t, at -> branch("#e05890", "#ffc0dc", at + 2), 290, 181);
         // in front of the coral, where they can be seen
         double wide = FishSpecies.CLOWNFISH.getCategory().getRadius() * 2.8;
-        TitleArt.fish(g, FishSpecies.CLOWNFISH, 686, 448, wide, 52, 0.55, t);
-        TitleArt.fish(g, FishSpecies.CLOWNFISH, 828, 414, wide, 34, 0.7, t + 2.6);
+        // low among the coral, with the water running across them
+        double[][] home = {{694, 470, 0.55}, {832, 456, 0.7}};
+        for (int i = 0; i < home.length; i++) {
+            double x = home[i][0];
+            double y = home[i][1];
+            TitleArt.fish(g, FishSpecies.CLOWNFISH, x, y, wide, 14, home[i][2], t + i * 2.6);
+            g.setFill(Color.web("#bff4f0", 0.4));
+            for (int k = 0; k < 3; k++) {
+                double shift = Math.round(Math.sin(t * 1.7 + k * 2 + i) * 4) * 3;
+                g.fillRect(x - 30 + shift + k * 6, y - 12 + k * 12, 45, 3);
+            }
+        }
         CellGrid.stamp(g, TitleArt.frame("starfish", false, 0, at -> starfish(false)).image(),
                 690, 512, 36.0 / 32);
         for (int i = 0; i < 9; i++) {
