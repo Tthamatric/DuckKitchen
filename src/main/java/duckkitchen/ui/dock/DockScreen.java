@@ -14,6 +14,7 @@ import duckkitchen.ui.art.DockArt;
 import duckkitchen.ui.art.DockMotion;
 import duckkitchen.ui.art.Soften;
 import duckkitchen.ui.art.GuestArt;
+import duckkitchen.ui.art.Lightning;
 import duckkitchen.ui.art.MapArt;
 import duckkitchen.ui.art.ServedArt;
 import duckkitchen.ui.art.TicketArt;
@@ -47,6 +48,7 @@ import javafx.scene.text.TextAlignment;
 /** The boat, the kitchen hut and the bar. The duck walks left and right between them. */
 public class DockScreen extends BaseScreen {
 
+    private final Lightning lightning = new Lightning();
     private static final double TALK_W = 430;
     private static final int TICKET_BOTTOM = 250;
     private static final Color TICKET_INK = Color.web("#1d1420");
@@ -310,6 +312,10 @@ public class DockScreen extends BaseScreen {
         double time = state.getClock().getElapsedSeconds();
         g.setImageSmoothing(false);
         drawFar(g, dry, rainy, wet, time);
+        // behind the dock, so that the bolt falls out at sea
+        if (wet > 0.5 && Lightning.thunders(state.getWeather().getRainLength())) {
+            lightning.draw(g, time, Place.selected().map());
+        }
         g.save();
         g.translate(-cameraX(), 0);
         drawGuests(g);

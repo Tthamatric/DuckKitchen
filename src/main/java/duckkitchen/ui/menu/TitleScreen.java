@@ -1,12 +1,14 @@
 package duckkitchen.ui.menu;
 
 import duckkitchen.logic.game.GameState;
+import duckkitchen.ui.art.Lightning;
 import duckkitchen.ui.art.TitleArt;
 import duckkitchen.ui.core.Audio;
 import duckkitchen.ui.core.BaseScreen;
 import duckkitchen.ui.core.Navigator;
 import duckkitchen.ui.core.PixelText;
 import java.util.Locale;
+import java.util.Random;
 import javafx.application.Platform;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
@@ -27,6 +29,9 @@ public class TitleScreen extends BaseScreen {
     private static final double FIRST_Y = 210 + TitleArt.DROP;
     private static final double GAP = 60;
 
+    private final Random random = new Random();
+    private final Lightning lightning = new Lightning();
+    private TitleArt.Sky sky;
     private int hover = -1;
     private double time;
 
@@ -36,6 +41,14 @@ public class TitleScreen extends BaseScreen {
      */
     public TitleScreen(Navigator navigator, GameState state) {
         super(navigator, state);
+        rollSky();
+    }
+
+    /** Picks new weather; start with {@code -Dtitle.sky=snow} (or rain, storm, clear) to hold one. */
+    public void rollSky() {
+        String held = System.getProperty("title.sky");
+        sky = held == null ? TitleArt.Sky.roll(random)
+                : TitleArt.Sky.valueOf(held.toUpperCase(Locale.ROOT));
     }
 
     @Override
@@ -55,7 +68,11 @@ public class TitleScreen extends BaseScreen {
 
     /** Draws the chosen place with the duck fishing, without the signs and their words. */
     void drawScene(GraphicsContext g) {
-        TitleArt.scene(g, Place.selected().map(), time);
+        int map = Place.selected().map();
+        TitleArt.scene(g, map, time, sky);
+        if (sky == TitleArt.Sky.STORM) {
+            lightning.draw(g, time, map);
+        }
     }
 
     @Override
@@ -68,6 +85,7 @@ public class TitleScreen extends BaseScreen {
         for (int i = 0; i < BUTTONS.length; i++) {
             PixelText.label(g, BUTTONS[i], WIDTH / 2, FIRST_Y + i * GAP + 36 + nod, 3, CREAM, DARK);
         }
+        TitleArt.overlay(g, time, sky);
     }
 
     private int buttonAt(double x, double y) {

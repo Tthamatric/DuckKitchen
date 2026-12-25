@@ -169,6 +169,7 @@ public class Main extends Application implements Navigator {
 
     @Override
     public void showTitle() {
+        title.rollSky();
         show(title);
     }
 

@@ -3,6 +3,8 @@ package duckkitchen.ui.art;
 import static duckkitchen.ui.art.CellGrid.argb;
 import static duckkitchen.ui.art.CellGrid.mix;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 import java.util.function.Consumer;
 
@@ -78,6 +80,11 @@ public final class DockArt {
      *         behind the guests, the boat, and what stands before the guests
      */
     public static CellGrid[] scene(int map, int time, boolean wet, boolean snow, int more) {
+        return scene(map, time, wet, snow, more, true);
+    }
+
+    /** @param mirror false to leave the dock's own things out of the water, as on the title screen */
+    static CellGrid[] scene(int map, int time, boolean wet, boolean snow, int more, boolean mirror) {
         // early morning is the daytime picture under a low pink sun
         DockArt s = new DockArt(map, time == 3 ? 0 : time, wet, snow, more);
         s.dawn = time == 3;
@@ -101,7 +108,9 @@ public final class DockArt {
         s.yatai();
         s.pier();
         s.back = sea;
-        s.reflect();
+        if (mirror) {
+            s.reflect();
+        }
         s.near();
         s.lamps();
         if (snow) {
@@ -566,10 +575,17 @@ public final class DockArt {
         // lighthouse on its own rock, a little nearer than the hills
         CellGrid m = new CellGrid(wide, H);
         part(m, "#8c8498", Look.ROUND, s -> s.oval(156, 99, 15, 5, 1));
-        part(m, "#f4ecdc", Look.ROUND, s -> s.poly(1, 151, 96, 153, 76, 159, 76, 161, 96));
-        box(m, "#d8544c", 152, 82, 8, 4);
-        box(m, phase == 0 && !wet ? "#bcecf8" : "#ffe070", 152, 70, 8, 6);
-        m.poly(c("#d8544c"), 150, 70, 156, 65, 162, 70);
+        part(m, "#9c98ac", Look.ROUND, s -> s.oval(148, 97, 6, 3, 1));
+        part(m, "#f4ecdc", Look.ROUND, s -> s.poly(1, 150, 97, 153, 76, 159, 76, 162, 97));
+        m.poly(c("#d8544c"), 152.4, 80, 159.6, 80, 160.2, 84, 151.8, 84);
+        m.poly(c("#d8544c"), 151, 88, 161, 88, 161.6, 92, 150.4, 92);
+        m.box(154, 92, 4, 6, c("#7c4c30"));
+        m.box(155, 77, 2, 2, c("#6cb8d8"));
+        m.box(155, 85, 2, 2, c("#6cb8d8"));
+        box(m, "#4a4060", 150, 74, 12, 2);
+        box(m, phase == 0 && !wet ? "#bcecf8" : "#ffe070", 152, 69, 8, 5);
+        m.poly(c("#d8544c"), 150, 69, 153, 66, 156, 64, 159, 66, 162, 69);
+        m.box(156, 61, 1, 3, c("#f0bc30"));
         m.outline(mix(INK, air, 0.3));
         for (int y = 0; y < H && map != 2; y++) {
             for (int x = 0; x < m.wide; x++) {
@@ -673,35 +689,49 @@ public final class DockArt {
         }
     }
 
-    private void palm(CellGrid m, int x, int y, int tall, int lean) {
-        for (int i = 0; i <= tall; i++) {
-            int at = x + (int) Math.round(lean * Math.pow(i / (double) tall, 2));
-            m.box(at - 1, y - i, 3, 1, c(i % 3 == 0 ? "#7c5034" : "#a8744c"));
-        }
-        int tx = x + lean, ty = y - tall;
-        int[][] fronds = {{-14, 3}, {-11, -6}, {-2, -9}, {9, -7}, {14, 2}, {3, 6}};
-        for (int[] f : fronds) {
-            for (int i = 1; i <= 12; i++) {
-                double t = i / 12.0;
-                int px = (int) Math.round(tx + f[0] * t), py = (int) Math.round(ty + f[1] * t + 5 * t * t);
-                m.box(px, py, 2, 2, c(f[1] < 0 ? "#4cb464" : "#349454"));
-                m.put(px, py + 2, c("#247048"));
+    /** A picture from the title screen, smaller and so plainer, its middle and foot where given. */
+    private void small(CellGrid into, CellGrid art, double scale, int middle, int foot) {
+        CellGrid less = shrink(art, scale);
+        for (int x = 0; x < less.wide; x++) {
+            for (int y = 0; y < less.high; y++) {
+                int at = middle + LEFT - less.wide / 2 + x;
+                int down = foot - less.high + y;
+                if (less.get(x, y) != 0 && at >= 0 && at < into.wide && down >= 0 && down < into.high) {
+                    into.put(at, down, less.get(x, y));
+                }
             }
         }
-        m.oval(tx, ty + 2, 2.5, 2.5, c("#8c5c34"));
+    }
+
+    /** Each new cell takes the colour most of its old cells had, so the flat colours stay flat. */
+    private static CellGrid shrink(CellGrid art, double scale) {
+        CellGrid less = new CellGrid((int) (art.wide * scale), (int) (art.high * scale));
+        Map<Integer, Integer> seen = new HashMap<>();
+        for (int x = 0; x < less.wide; x++) {
+            for (int y = 0; y < less.high; y++) {
+                seen.clear();
+                for (int i = (int) (x / scale); i < Math.min(art.wide, (x + 1) / scale); i++) {
+                    for (int j = (int) (y / scale); j < Math.min(art.high, (y + 1) / scale); j++) {
+                        int col = art.get(i, j);
+                        // dark lines count for little, or thin leaves and spars turn to ink
+                        seen.merge(col, col != 0 && dark(col) ? 1 : 3, Integer::sum);
+                    }
+                }
+                less.put(x, y, seen.entrySet().stream().max(Map.Entry.comparingByValue())
+                        .map(Map.Entry::getKey).orElse(0));
+            }
+        }
+        return less;
+    }
+
+    private static boolean dark(int argb) {
+        return (argb >> 16 & 255) + (argb >> 8 & 255) + (argb & 255) < 180;
     }
 
     /** Coral Island: sand islets with palms, and the reef showing through the shallows. */
     private void coral() {
-        thing(back, m -> {
-            part(m, "#f0d498", Look.ROUND, s -> s.oval(20, 101, 30, 6, 1));
-            palm(m, 12, 99, 30, 7);
-            palm(m, 30, 100, 20, 9);
-        });
-        thing(back, m -> {
-            part(m, "#f0d498", Look.ROUND, s -> s.oval(134, 102, 13, 4, 1));
-            palm(m, 132, 101, 17, -5);
-        });
+        thing(back, m -> small(m, CoralTitleArt.island(true, 0), 0.7, 22, 106));
+        thing(back, m -> small(m, CoralTitleArt.island(false, 0), 0.7, 134, 106));
         String[] hues = {"#ff7c8c", "#ffb04c", "#c47ce0", "#6cd8b0", "#ff9ac4"};
         Random random = new Random(5);
         for (int i = 0; i < 34; i++) {
@@ -725,16 +755,7 @@ public final class DockArt {
 
     /** Shipwreck Bay: the broken ship, black rocks and gulls over a grey sea. */
     private void wreck() {
-        thing(back, m -> {
-            part(m, "#7c5444", Look.WALL, s -> s.poly(1, 104, 90, 118, 96, 168, 86, 176, 100, 164, 114, 114, 114));
-            part(m, "#9c7054", Look.DECK, s -> s.poly(1, 104, 90, 118, 96, 168, 86, 168, 91, 118, 101, 105, 95));
-            for (int i = 0; i < 5; i++) {
-                m.box(122 + i * 9, 100, 2, 9, c("#2c1c20"));
-            }
-            part(m, "#5c3c34", Look.ROUND, s -> s.line(142, 94, 128, 44, 4, 1));
-            part(m, "#5c3c34", Look.ROUND, s -> s.line(116, 58, 150, 50, 3, 1));
-            part(m, "#d8ccb4", Look.CLOTH, s -> s.poly(1, 118, 58, 149, 51, 147, 72, 141, 68, 138, 80, 131, 70, 122, 76));
-        });
+        thing(back, m -> small(m, WreckTitleArt.wreck(0), 0.75, 122, 112));
         for (int[] rock : new int[][] {{16, 100, 20, 11}, {40, 104, 12, 6}, {182, 106, 10, 5}}) {
             thing(back, m -> part(m, "#58607c", Look.ROUND,
                     s -> s.oval(rock[0], rock[1], rock[2], rock[3], 1)));

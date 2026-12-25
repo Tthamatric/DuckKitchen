@@ -59,8 +59,8 @@ public final class SettingsArt {
         passers(g, map, time);
         if (map == 0) {
             // a turtle paddles all the way across, behind the sign
-            TurtleSwim.one(g, 0, GameClock.Phase.NOON, time * 34 % 1300 - 160,
-                    292 + Math.sin(time * 0.8) * 14, 2, true, Math.sin(time * 2) * 4);
+            TurtleSwim.one(g, 0, GameClock.Phase.NOON, (time * 34 + Math.sin(time * Math.PI) * 9) % 1300 - 160,
+                    292 + Math.sin(time * Math.PI / 2) * 10, 2, true, Math.cos(time * Math.PI / 2) * 6, time);
         }
         if (map == 2) {
             jellies(g, time);
@@ -105,23 +105,17 @@ public final class SettingsArt {
     /** The little fish of the place, going to and fro beside the sign. */
     private static void swimmers(GraphicsContext g, int map, double time) {
         if (map == 0) {
-            roam(g, FishSpecies.CLOWNFISH, 70, 190, 60, 52, 0.7, time);
-            roam(g, FishSpecies.CLOWNFISH, 74, 250, 46, 58, 0.9, time + 2);
-            roam(g, FishSpecies.SALMON, 830, 138, 66, 42, 0.5, time + 1);
-            roam(g, FishSpecies.SARDINE, 850, 220, 50, 50, 0.8, time + 4);
+            TitleArt.fish(g, FishSpecies.CLOWNFISH, 70, 190, 60, 52, 0.7, time);
+            TitleArt.fish(g, FishSpecies.CLOWNFISH, 74, 250, 46, 58, 0.9, time + 2);
+            TitleArt.fish(g, FishSpecies.SALMON, 830, 138, 66, 42, 0.5, time + 1);
+            TitleArt.fish(g, FishSpecies.SARDINE, 850, 220, 50, 50, 0.8, time + 4);
         } else if (map == 1) {
             for (int k = 0; k < 3; k++) {
-                roam(g, FishSpecies.SARDINE, 840 + k % 2 * 24, 128 + k * 32, 54 - k * 6, 44, 0.8,
+                TitleArt.fish(g, FishSpecies.SARDINE, 840 + k % 2 * 24, 128 + k * 32, 54 - k * 6, 44, 0.8,
                         time + k * 0.6);
             }
-            roam(g, FishSpecies.SEA_BASS, 70, 168, 62, 50, 0.45, time + 3);
+            TitleArt.fish(g, FishSpecies.SEA_BASS, 70, 168, 62, 50, 0.45, time + 3);
         }
-    }
-
-    private static void roam(GraphicsContext g, FishSpecies fish, double middle, double y,
-            double wide, double reach, double speed, double time) {
-        double x = middle + Math.sin(time * speed) * reach;
-        draw(g, fish, x, y + Math.sin(time * 2) * 5, wide, Math.cos(time * speed) > 0, time);
     }
 
     private static void draw(GraphicsContext g, FishSpecies fish, double x, double y, double wide,

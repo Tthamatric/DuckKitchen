@@ -57,6 +57,18 @@ public final class DockMotion {
     public static void water(GraphicsContext g, Image sea, double x, double size, double t) {
         double w = sea.getWidth();
         CellGrid.stamp(g, sea, x, 0, size);
+        // glints from the horizon down: small, faint and slow far off, longer and livelier close to
+        for (int i = 0; i < 90; i++) {
+            double near = i / 90.0;
+            double y = Math.floor((306 + near * near * 110) / 3) * 3;
+            double on = Math.sin(t * (0.8 + near * 1.6) + i * 2.3);
+            if (on > 0.2) {
+                double swing = Math.sin(t * (0.5 + near) + i) * (2 + near * 14);
+                double across = (i * 397 % 960 + swing + 960) % 960;
+                g.setFill(Color.web("#f4fcff", (on - 0.2) * (0.3 + near * 0.35)));
+                g.fillRect(Math.floor(across / 3) * 3, y, 6 + Math.floor(near * 6) * 3, 3);
+            }
+        }
         for (int row = (int) (SHORE / size); row < sea.getHeight(); row++) {
             double y = row * size;
             double deep = (y - SHORE) / 210;
