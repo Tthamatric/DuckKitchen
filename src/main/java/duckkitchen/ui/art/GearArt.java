@@ -43,10 +43,11 @@ final class GearArt {
             }
         }
         commit(g, layer);
-        last = layer;
+        last.set(layer);
     }
 
-    static int[][] last;
+    /** The piece last laid, one for each thread: the maps are painted in the background. */
+    static final ThreadLocal<int[][]> last = new ThreadLocal<>();
 
     static void slab3(CellGrid g, String hex, double... poly) {
         CellGrid m = new CellGrid(g.wide, g.high);
@@ -63,10 +64,10 @@ final class GearArt {
     }
 
     static void keep(CellGrid m) {
-        last = new int[m.wide][m.high];
+        last.set(new int[m.wide][m.high]);
         for (int x = 0; x < m.wide; x++) {
             for (int y = 0; y < m.high; y++) {
-                last[x][y] = m.get(x, y);
+                last.get()[x][y] = m.get(x, y);
             }
         }
     }
@@ -96,7 +97,7 @@ final class GearArt {
     }
 
     static boolean painted(CellGrid g, int x, int y) {
-        return x >= 0 && y >= 0 && x < g.wide && y < g.high && last[x][y] != 0 && g.get(x, y) != DARK;
+        return x >= 0 && y >= 0 && x < g.wide && y < g.high && last.get()[x][y] != 0 && g.get(x, y) != DARK;
     }
 
     /** The scatter of light and dark crumbs that the food has, on the last piece laid. */
@@ -663,7 +664,7 @@ final class GearArt {
             }
         }
         commit(g, layer);
-        last = layer;
+        last.set(layer);
     }
 
     static void hoop(CellGrid g, String hex, double r, double y) {

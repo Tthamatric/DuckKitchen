@@ -32,7 +32,7 @@ final class PlaceProps {
             }
         }
         commit(g, layer);
-        last = layer;
+        last.set(layer);
     }
 
     /** An upright round tower or chimney, wider at the foot if the radii differ. */
@@ -49,7 +49,7 @@ final class PlaceProps {
             }
         }
         commit(g, layer);
-        last = layer;
+        last.set(layer);
     }
 
     static void cracks(CellGrid g, Random random, int many, int x0, int y0, int w, int h) {

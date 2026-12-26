@@ -25,7 +25,7 @@ final class TitleLeaps {
     /** Where fish leap, per map: middle x, middle y, half width, half height. */
     private static final double[][][] SPOTS = {
         {{165, 322, 112, 36}, {873, 334, 50, 24}, {860, 398, 78, 34}},
-        {{311, 355, 67, 41}, {338, 496, 62, 39}, {820, 489, 140, 42}}};
+        {{338, 456, 24, 18}, {765, 488, 36, 20}, {930, 326, 16, 10}}};
 
     private static final double AIR = 1.1;
 

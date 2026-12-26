@@ -48,7 +48,7 @@ import javafx.scene.text.TextAlignment;
 /** The boat, the kitchen hut and the bar. The duck walks left and right between them. */
 public class DockScreen extends BaseScreen {
 
-    private final Lightning lightning = new Lightning();
+    private final Lightning lightning = new Lightning(false);
     private static final double TALK_W = 430;
     private static final int TICKET_BOTTOM = 250;
     private static final Color TICKET_INK = Color.web("#1d1420");

@@ -23,18 +23,19 @@ public final class NameArt {
 
     private static final int CELL = 3;
     private static final double SCALE = 1.5;
-    private static Image sign;
+    private static final Image[] SIGNS = new Image[2];
     private static final Image[][] BUTTONS = new Image[2][2];
 
     private NameArt() {
     }
 
     /** The duck and its sign, with blank room for the name and for the words under it. */
-    public static void sign(GraphicsContext g) {
-        if (sign == null) {
-            sign = paintSign().image();
+    public static void sign(GraphicsContext g, double t) {
+        int blink = t % 3 > 2.75 && t % 3 < 2.92 ? 1 : 0;
+        if (SIGNS[blink] == null) {
+            SIGNS[blink] = paintSign(blink == 1).image();
         }
-        CellGrid.stamp(g, sign, 0, 0, CELL);
+        CellGrid.stamp(g, SIGNS[blink], 0, 0, CELL);
     }
 
     /**
@@ -68,7 +69,7 @@ public final class NameArt {
         return 64 + (y - 88) * SCALE;
     }
 
-    private static CellGrid paintSign() {
+    private static CellGrid paintSign(boolean blink) {
         CellGrid g = new CellGrid(320, 180);
         add(g, "#fbf6ea", Look.ROUND, s -> {
             s.poly(1, across(196), down(62), across(190), down(50), across(200), down(58),
@@ -77,8 +78,12 @@ public final class NameArt {
             s.round((int) across(163), (int) down(90), (int) (74 * SCALE), (int) (18 * SCALE), 16, 1);
         });
         for (int eye : new int[] {186, 214}) {
-            g.oval(across(eye), down(80), 4 * SCALE, 5 * SCALE, argb("#2a1a18"));
-            g.oval(across(eye) - 2, down(78), 1.6 * SCALE, 1.8 * SCALE, argb("#ffffff"));
+            if (blink) {
+                g.box((int) across(eye) - 6, (int) down(80), 13, 2, argb("#2a1a18"));
+            } else {
+                g.oval(across(eye), down(80), 4 * SCALE, 5 * SCALE, argb("#2a1a18"));
+                g.oval(across(eye) - 2, down(78), 1.6 * SCALE, 1.8 * SCALE, argb("#ffffff"));
+            }
             g.oval(across(eye + (eye < 200 ? -8 : 8)), down(89), 4.5 * SCALE, 2.6 * SCALE,
                     argb("#ffb0bc"));
         }

@@ -30,7 +30,7 @@ public class TitleScreen extends BaseScreen {
     private static final double GAP = 60;
 
     private final Random random = new Random();
-    private final Lightning lightning = new Lightning();
+    private final Lightning lightning = new Lightning(true);
     private TitleArt.Sky sky;
     private int hover = -1;
     private double time;

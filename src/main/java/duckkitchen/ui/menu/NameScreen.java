@@ -97,7 +97,7 @@ public class NameScreen extends BaseScreen {
             g.setFill(Color.web("#2c7cb0"));
             g.fillRect(0, 0, WIDTH, HEIGHT);
         }
-        NameArt.sign(g);
+        NameArt.sign(g, time);
         String text = name.toString();
         // a long name is written smaller so that it stays between the duck's hands
         double cell = text.isEmpty() ? 5 : Math.min(5, 5 * 310 / PixelText.width(text, 5));

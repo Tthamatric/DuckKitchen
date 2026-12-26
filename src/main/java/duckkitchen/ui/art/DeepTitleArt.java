@@ -9,6 +9,10 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.CycleMethod;
+import javafx.scene.paint.LinearGradient;
+import javafx.scene.paint.Stop;
+import javafx.scene.shape.StrokeLineCap;
 
 /**
  * What glows on the Glowing Deep title: the crystals breathing light, plankton shining where the
@@ -35,10 +39,6 @@ final class DeepTitleArt {
         }
     }
 
-    private static final Image[] SPOUTS = {spout(0).image(), spout(1).image(), spout(2).image(),
-        spout(3).image()};
-    private static final Image[] BEADS = {bead(2).image(), bead(3).image()};
-    private static final Image FOAM = foam().image();
     private static final Image WHALE = wholeWhale().image();
     private static final Image SUNK = sunk(WHALE);
     private static final Color[][] CURTAIN = {
@@ -70,6 +70,9 @@ final class DeepTitleArt {
 
     private static final double[][] AT = {{310, 272}, {858, 270}};
 
+    /** How far each isle's light reaches, in screen pixels: the big one further. */
+    private static final double[] REACH = {92, 160};
+
     private static final String[] HUE = {"#48f0e0", "#c088ff", "#48f0e0"};
 
     static double beat(int i, double t) {
@@ -89,7 +92,7 @@ final class DeepTitleArt {
                 int near = 0;
                 double best = 9;
                 for (int i = 0; i < AT.length; i++) {
-                    double d = Math.hypot(x * cell - AT[i][0], (y * cell - AT[i][1]) * 1.2) / 84;
+                    double d = Math.hypot(x * cell - AT[i][0], (y * cell - AT[i][1]) * 1.2) / REACH[i];
                     if (d < best) {
                         best = d;
                         near = i;
@@ -98,12 +101,16 @@ final class DeepTitleArt {
                 Color light = Color.web(HUE[near]);
                 double b = beat(near, t);
                 if (under.getOpacity() > 0.5) {
-                    double k = best < 1 ? (0.06 + 0.36 * b) * (1 - best * 0.5) : 0;
-                    out.getPixelWriter().setColor(x, y, under.interpolate(Color.web("#f0ffff"), k));
+                    // coloured light over what stands near, and the crystals themselves whitening
+                    double tint = best < 1 ? Math.ceil((1 - best) * 4) / 4 * (0.06 + 0.24 * b) : 0;
+                    double core = best * REACH[near] / 80;
+                    double white = core < 1 ? (0.06 + 0.3 * b) * (1 - core * 0.5) : 0;
+                    out.getPixelWriter().setColor(x, y,
+                            under.interpolate(light, tint).interpolate(Color.web("#f0ffff"), white));
                 } else if (best < 1) {
                     // steps of light, as the rest of the picture is shaded
                     double step = Math.ceil((1 - best) * 4) / 4;
-                    out.getPixelWriter().setColor(x, y, light.deriveColor(0, 1, 1, step * (0.14 + 0.4 * b)));
+                    out.getPixelWriter().setColor(x, y, light.deriveColor(0, 1, 1, step * (0.16 + 0.46 * b)));
                 }
             }
         }
@@ -119,7 +126,7 @@ final class DeepTitleArt {
             for (int k = 0; k < 14; k++) {
                 double wide = 54 - k * 3 + 8 * Math.sin(t * 3 + k);
                 block(g, HUE[i], (0.6 - k * 0.038) * (0.35 + b * 0.65),
-                        x - wide / 2 + 6 * Math.sin(t * 2.2 + k * 1.7), 327 + k * 9, wide, 3);
+                        x - wide / 2 + 6 * Math.sin(t * 2.2 + k * 1.7), (i == 0 ? 327 : 354) + k * 9, wide, 3);
             }
             for (int m = 0; m < 7; m++) {
                 double up = (t / 4 + rnd(m, i + 70)) % 1;
@@ -150,9 +157,13 @@ final class DeepTitleArt {
             g.drawImage(SUNK, 0, row, wide, 1, left + shift, top + row * 2, wide * 2, 2);
         }
         g.setGlobalAlpha(1);
-        fountain(g, t % 7, t, left + 42 * 2, top + 32, water);
-        g.drawImage(FOAM, left - 3 + Math.round(Math.sin(t * 2) ) * 3, water - 12, FOAM.getWidth() * 3,
-                FOAM.getHeight() * 3);
+        fountain(g, t % 7, left + 42 * 2, top + 40, water);
+        for (int k = 0; k < 7; k++) {
+            double[] ripple = {-14, 8, 44, 112, 176, 226, 262};
+            double swell = Math.sin(t * 2 + k * 1.9);
+            g.setFill(Color.web("#bfe8ff", 0.22 + 0.12 * swell));
+            g.fillRect(left + ripple[k] + Math.round(swell * 3) * 2, water + (k % 3) * 4 - 2, 20 + k % 3 * 10, 2);
+        }
         g.restore();
     }
 
@@ -262,11 +273,11 @@ final class DeepTitleArt {
         for (int[] spot : new int[][] {{61, 68}, {68, 72}, {75, 75}}) {
             flipper.oval(spot[0], spot[1], 2, 1.5, Solid.c("#a0c8f8"));
         }
-        CellGrid hole = new CellGrid(142, 80);
-        PlaceProps.egg(hole, "#5874cc", 42, 18, 7, 3);
-        hole.outline(ink);
-        hole.line(38, 18, 46, 18, 1, ink);
-        for (CellGrid part : new CellGrid[] {flipper, hole}) {
+        g.line(37, 22, 42, 20, 2, Solid.c("#202868"));
+        g.line(42, 20, 47, 22, 2, Solid.c("#202868"));
+        g.line(38, 20, 42, 18, 1, Solid.c("#d8f0ff"));
+        g.line(42, 18, 46, 20, 1, Solid.c("#d8f0ff"));
+        for (CellGrid part : new CellGrid[] {flipper}) {
             for (int x = 0; x < 142; x++) {
                 for (int y = 0; y < 80; y++) {
                     if (part.get(x, y) != 0) {
@@ -380,119 +391,91 @@ final class DeepTitleArt {
     }
 
     /**
-     * One blow, seven seconds apart: the jet shoots up, stands, sinks back into the blowhole, and the
-     * water it threw falls in an arc and splashes.
+     * One blow, seven seconds apart. A soft column stands while the whale breathes out; the water is
+     * thrown as fine streaks that slow, turn over and fall, and ring the surface where they land.
      */
-    private static void fountain(GraphicsContext g, double age, double t, double x, double base, double water) {
-        double up = age < 0.45 ? Math.sin(age / 0.45 * Math.PI / 2) : age < 1.7 ? 1 : 1 - (age - 1.7) / 0.6;
-        if (up > 0) {
-            Image jet = SPOUTS[(int) (t * 9) % SPOUTS.length];
-            g.drawImage(jet, x - 44, base - jet.getHeight() * 2 * up, jet.getWidth() * 2, jet.getHeight() * 2 * up);
+    private static void fountain(GraphicsContext g, double age, double x, double base, double water) {
+        if (age > 4.6) {
+            return;
         }
-        for (int i = 0; i < 26; i++) {
-            double s = age - 1.3 - rnd(i, 61) * 0.8;
+        g.save();
+        g.setLineCap(StrokeLineCap.ROUND);
+        double blow = age < 0.25 ? age / 0.25 : age < 1.4 ? 1 : Math.max(0, 1 - (age - 1.4) / 0.5);
+        if (blow > 0) {
+            double high = 72 * blow;
+            // the body of the jet: clear at its edges, white at its heart, widening as it slows
+            for (double[] layer : new double[][] {{9, 0.20}, {6, 0.32}, {3, 0.55}}) {
+                g.setFill(new LinearGradient(0, base, 0, base - high, false, CycleMethod.NO_CYCLE,
+                        new Stop(0, Color.web("#e8fcff", layer[1] + 0.25)),
+                        new Stop(1, Color.web("#8cd8f8", layer[1] * 0.4))));
+                g.fillPolygon(new double[] {x - layer[0] * 0.4, x - layer[0], x, x + layer[0], x + layer[0] * 0.4},
+                        new double[] {base, base - high * 0.8, base - high, base - high * 0.8, base}, 5);
+            }
+            for (int i = 0; i < 8; i++) {
+                TitleWeather.halo(g, x + (rnd(i, 66) - 0.5) * 34, base - high + (rnd(i, 67) - 0.6) * 18,
+                        8 + rnd(i, 68) * 8, Color.web("#d8f8ff"), 0.10 * blow);
+            }
+        }
+        double pull = 260;
+        for (int i = 0; i < 260; i++) {
+            double s = age - rnd(i, 61) * 1.4;
             if (s < 0) {
                 continue;
             }
-            int side = i % 2 == 0 ? 1 : -1;
-            double dx = x + side * (4 + rnd(i, 62) * 30 + (14 + rnd(i, 63) * 46) * s);
-            double rise = 30 + rnd(i, 64) * 70;
-            double y = base - 76 + rnd(i, 65) * 30 - rise * s + 260 * s * s;
-            // on the whale's back it lands higher than on the sea
-            double floor = Math.abs(dx - x) < 52 ? base + 2 : water;
-            if (y < floor) {
-                Image bead = BEADS[i % 3 == 0 ? 1 : 0];
-                // a falling drop is drawn out long
-                double stretch = Math.clamp(1 + (520 * s - rise) / 300, 1, 1.8);
-                g.drawImage(bead, dx - bead.getWidth(), y - bead.getHeight() * stretch, bead.getWidth() * 2,
-                        bead.getHeight() * 2 * stretch);
+            double speed = 150 + rnd(i, 62) * 75;
+            // most go nearly straight up, a few are flung wide
+            double fling = rnd(i, 63) - 0.5;
+            double vx = fling * Math.abs(fling) * 260 + fling * 40;
+            double vy = pull * s - speed;
+            double dx = x + vx * s;
+            double y = base - speed * s + pull * s * s / 2;
+            double floor = Math.abs(dx - x) < 46 ? base + 4 : water;
+            if (vy > 0 && y > floor) {
+                double since = s - (speed + Math.sqrt(speed * speed + 2 * pull * (floor - base))) / pull;
+                if (since < 0.25) {
+                    // two beads bounce back off whatever it struck
+                    g.setFill(Color.web("#e8fcff", 0.9 * (1 - since / 0.25)));
+                    double hop = floor - 70 * since + 280 * since * since;
+                    g.fillOval(dx - since * 34 - 1, hop - 2, 3, 3);
+                    g.fillOval(dx + since * 34 - 1, hop - 2, 3, 3);
+                }
+                if (floor == water && since < 0.8 && i % 3 == 0) {
+                    ring(g, dx, floor + (i % 4) * 3, since / 0.8, 34);
+                }
                 continue;
             }
-            // how long ago it struck
-            double since = s - (rise + Math.sqrt(rise * rise + 1040 * (floor - (base - 76 + rnd(i, 65) * 30))))
-                    / 520;
-            if (since >= 0 && since < 0.3) {
-                double fade = 1 - since / 0.3;
-                block(g, "#e8ffff", fade, dx - 6 - since * 36, floor - 3 - since * 24, 3, 3);
-                block(g, "#e8ffff", fade, dx + 3 + since * 36, floor - 3 - since * 24, 3, 3);
-                block(g, "#a8f0f8", fade, dx - 6 - since * 20, floor, 12 + since * 40, 3);
-            }
+            Color hue = Color.web(i % 4 == 0 ? "#ffffff" : i % 4 == 3 ? "#78c8f4" : "#c4f0ff",
+                    Math.max(0.25, 0.95 - s * 0.4));
+            g.setStroke(hue);
+            g.setLineWidth(i % 9 == 0 ? 3.2 : 1.6);
+            // drawn along the way it is going, longer the faster it goes
+            g.strokeLine(dx, y, dx - vx * 0.028, y - vy * 0.028);
         }
-    }
-
-    /** A jet of water with a rolling crown; the frames make its sheen run upward. */
-    private static CellGrid spout(int frame) {
-        int ink = Solid.c("#1c4878");
-        CellGrid g = new CellGrid(44, 46);
-        double wob = frame % 2;
-        GearArt.slab3(g, "#70d0ec", 19, 45, 20.5, 33, 19, 22, 20, 12, 24, 12, 25, 22, 23.5, 33, 25, 45);
-        for (int side : new int[] {-1, 1}) {
-            GearArt.rod3(g, "#90e4f4", false, GearParts.bez(3.6, 1.2, 22, 18, 22 + side * 4, 6, 22 + side * 13,
-                    6 + wob, 22 + side * 17, 19 + wob * 2));
-            GearArt.rod3(g, "#b8f4fc", false, GearParts.bez(2.8, 1, 22, 14, 22 + side * 2, 4, 22 + side * 7,
-                    2 + wob, 22 + side * 10, 9 + wob * 2));
-        }
-        for (int[] puff : new int[][] {{22, 11, 5}, {18, 13, 3}, {26, 13, 3}, {22, 6, 3}}) {
-            PlaceProps.egg(g, "#d8fcff", puff[0], puff[1] + (puff[0] == 22 ? 0 : wob), puff[2], puff[2] * 0.85);
-        }
-        g.outline(ink);
-        // only the outside keeps its line: inside, the crown is one body of water
-        for (int x = 1; x < 43; x++) {
-            for (int y = 1; y < 24; y++) {
-                if (g.get(x, y) != 0 && g.get(x - 1, y) != 0 && g.get(x + 1, y) != 0 && g.get(x, y - 1) != 0
-                        && g.get(x, y + 1) != 0 && (g.get(x, y) & 0xff) < 0xa0) {
-                    g.put(x, y, Solid.c("#b8f4fc"));
+        // where most of it rains down the surface keeps rocking: ring after ring spreads out
+        double[][] pool = {{-78, 6}, {-30, 14}, {74, 12}, {128, 4}};
+        for (int p = 0; p < pool.length; p++) {
+            for (int k = 0; k < 5; k++) {
+                double since = (age - 1.5 - k * 0.36 - p * 0.11) / 1.3;
+                if (since > 0 && since < 1) {
+                    ring(g, x + pool[p][0], water + pool[p][1], since, 86 - k * 9);
                 }
             }
         }
-        for (int k = 0; k < 3; k++) {
-            // streaks running up the jet
-            int y = 40 - (frame * 3 + k * 10) % 26;
-            g.line(21, y, 21, y - 4, 1, Solid.c("#ffffff"));
-            g.box(23, y - 8, 1, 2, Solid.c("#e0fcff"));
-        }
-        g.box(19, 9, 2, 2, Solid.c("#ffffff"));
-        for (int side : new int[] {-1, 1}) {
-            drop(g, 22 + side * 18, (int) (24 + wob * 2), 2);
-            drop(g, 22 + side * 12, (int) (3 + wob), 2);
-        }
-        return g;
+        g.restore();
     }
 
-    /** A single falling drop, so many cells in radius. */
-    private static CellGrid bead(int r) {
-        CellGrid g = new CellGrid(r * 2 + 3, r * 2 + 3);
-        drop(g, r + 1, r + 1, r);
-        return g;
+    /** A ripple spreading on the water: a lit crest with its shadowed trough just inside. */
+    private static void ring(GraphicsContext g, double x, double y, double age, double reach) {
+        double wide = 8 + age * reach;
+        double high = wide * 0.2;
+        double fade = 1 - age;
+        g.setLineWidth(2);
+        g.setStroke(Color.web("#0c1a50", 0.55 * fade));
+        g.strokeOval(x - wide / 2 + 3, y - high / 2 + 2, wide - 6, Math.max(1, high - 2));
+        g.setStroke(Color.web("#bfe8ff", 0.8 * fade));
+        g.strokeOval(x - wide / 2, y - high / 2, wide, high);
     }
 
-    /** A round bead of water with a glint. */
-    private static void drop(CellGrid g, int x, int y, int r) {
-        CellGrid bead = new CellGrid(g.wide, g.high);
-        PlaceProps.egg(bead, "#a8f4f8", x, y, r, r);
-        bead.outline(Solid.c("#1c4878"));
-        bead.box(x - 1, y - 1, 1, 1, Solid.c("#ffffff"));
-        for (int i = 0; i < g.wide; i++) {
-            for (int j = 0; j < g.high; j++) {
-                if (bead.get(i, j) != 0) {
-                    g.put(i, j, bead.get(i, j));
-                }
-            }
-        }
-    }
-
-    /** Puffs of foam where the water meets the body. */
-    private static CellGrid foam() {
-        CellGrid g = new CellGrid(94, 9);
-        // a few uneven clumps at the nose, the flipper and the tail, open water between them
-        double[][] puff = {{3, 5, 3}, {7, 6, 2}, {11, 6, 1.3}, {34, 6, 2.2}, {38, 5, 1.4}, {66, 6, 1.6},
-            {71, 5, 3.4}, {76, 6, 2}, {83, 6, 1.2}};
-        for (double[] p : puff) {
-            PlaceProps.egg(g, "#d8f8ff", p[0], p[1], p[2], p[2] * 0.7);
-        }
-        g.outline(Solid.c("#2c5c90"));
-        return g;
-    }
 
     /**
      * The northern lights: curtains of upright rays with a bright lower hem, green fading up through

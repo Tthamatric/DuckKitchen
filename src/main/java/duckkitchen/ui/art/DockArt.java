@@ -92,6 +92,8 @@ public final class DockArt {
         s.sky();
         CellGrid clouds = s.back;
         CellGrid far = s.fresh();
+        // the bay's title has a lighthouse of its own, up close
+        s.noTower = !mirror && map == 1;
         s.far();
         CellGrid sea = s.fresh();
         s.sea();
@@ -590,7 +592,7 @@ public final class DockArt {
         m.poly(c("#d8544c"), 150, 69, 153, 66, 156, 64, 159, 66, 162, 69);
         m.box(156, 61, 1, 3, c("#f0bc30"));
         m.outline(mix(INK, air, 0.3));
-        for (int y = 0; y < H && map != 2; y++) {
+        for (int y = 0; y < H && map != 2 && !noTower; y++) {
             for (int x = 0; x < m.wide; x++) {
                 int col = m.get(x, y);
                 if (col != 0) {
@@ -773,6 +775,7 @@ public final class DockArt {
     }
 
     private boolean forTitle;
+    private boolean noTower;
 
     /** A rock in the sea with cut crystals standing on it and small glowing mushrooms. */
     private static void islet(CellGrid into, int x, int y) {
@@ -817,9 +820,8 @@ public final class DockArt {
         rock.line(46, 7, 43, 11, 1, c("#241c48"));
         lay(into, rock, x - 34, y - 2);
         // cut gems half sunk in the front of the rock
-        gem(into, x + 9, y + 8, 8, "#ffd0e8", "#f86098", "#a83868");
-        gem(into, x + 23, y + 8, 6, "#d0ffe8", "#30d8a8", "#108868");
-        gem(into, x + 17, y + 11, 4, "#fff4c0", "#f8b838", "#a87018");
+        gem(into, x + 9, y + 9, 9, "#ffc8e4", "#f0609c", "#a83470");
+        gem(into, x + 25, y + 9, 7, "#c8fff0", "#38d0c0", "#1c7ca0");
         for (int[] at : new int[][] {{-26, 2}, {-10, 6}, {14, 5}, {28, 3}}) {
             into.box(x + at[0], y + at[1], 1, 3, c("#d8ccf0"));
             into.box(x + at[0] - 2, y + at[1] - 1, 5, 2, c("#48e8d0"));
@@ -853,22 +855,44 @@ public final class DockArt {
         lay(into, g, middle - pad - wide / 2, foot - high - 1);
     }
 
-    /** A round cut gem: a flat top facet and dark lower ones. */
+    /** A cut gem: table and crown facets above, three facets running down to the point below. */
     private static void gem(CellGrid into, int middle, int foot, int r, String lit, String mid, String dim) {
-        CellGrid g = new CellGrid(r * 2 + 3, r * 2 + 1);
-        GearArt.slab3(g, mid, 1, r, r * 0.6, 1, r * 1.4 + 1, 1, r * 2 + 1, r, r + 1, r * 2);
-        g.outline(c("#1d1430"));
-        for (int y = 1; y < r * 2; y++) {
-            for (int x = 1; x <= r * 2; x++) {
+        int ink = c("#1d1430");
+        double girdle = r * 0.75 + 1;
+        CellGrid g = new CellGrid(r * 2 + 3, r * 2 + 3);
+        GearArt.slab3(g, mid, 1, girdle, r * 0.5 + 1, 1, r * 1.5 + 1, 1, r * 2 + 1, girdle, r + 1, r * 2 + 1);
+        g.outline(ink);
+        for (int y = 1; y <= r * 2; y++) {
+            // how far down the point, and how far the two front edges have closed in
+            double down = Math.max(0, (y - girdle) / (r * 2 + 1 - girdle));
+            double edge = y < girdle ? r * (0.5 + 0.2 * (y - 1) / girdle) : r * 0.55 * (1 - down);
+            for (int x = 1; x <= r * 2 + 1; x++) {
                 int col = g.get(x, y);
-                if (col != 0 && col != c("#1d1430")) {
-                    g.put(x, y, c(y < r && Math.abs(x - r - 1) < r * 0.6 ? lit : x > r + 1 ? dim : mid));
+                if (col == 0 || col == ink) {
+                    continue;
                 }
+                double across = x - r - 1;
+                String face = across < -edge ? (y < girdle ? lit : mid) : across > edge ? dim
+                        : y < girdle ? lit : mid;
+                int tone = c(face);
+                if (y < girdle && Math.abs(across) <= edge) {
+                    tone = CellGrid.mix(tone, c("#ffffff"), 0.18);
+                } else if (y >= girdle && across < -edge) {
+                    tone = CellGrid.mix(c(mid), c(lit), 0.6);
+                }
+                g.put(x, y, tone);
             }
         }
-        g.line(2, r, r * 2, r, 1, c("#1d1430"));
-        g.box(r - 1, 2, 2, 1, c("#ffffff"));
+        // the bright ridge and glint every crystal has
+        g.line((int) Math.round(r * 0.5) + 2, (int) girdle, r + 1, r * 2 - 1, 1, c("#ffffff"));
+        g.box((int) (r * 0.6) + 2, 2, 2, 1, c("#ffffff"));
+        g.box(3, (int) girdle, 1, 2, c("#ffffff"));
         lay(into, g, middle - r - 1, foot - r * 2);
+        // a lip of rock over the point, so that it sits in the stone
+        CellGrid lip = new CellGrid(r * 2 + 3, 5);
+        GearArt.slab3(lip, "#3c3470", 1, 4, r * 0.6, 1, r + 2, 2, r * 1.5 + 1, 1, r * 2 + 1, 4);
+        lip.outline(ink);
+        lay(into, lip, middle - r - 1, foot - 3);
     }
 
     /** A cut crystal: a lit face, a shaded face, a bright ridge between them. */
