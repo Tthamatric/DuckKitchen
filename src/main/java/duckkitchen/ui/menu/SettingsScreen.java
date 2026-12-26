@@ -36,13 +36,20 @@ public class SettingsScreen extends BaseScreen {
     private static final Color DARK = Color.web("#2a1a18");
 
     /** One slider that edits a value from 0 to 1, with a fish of its own. */
-    private record Slider(double y, FishSpecies fish, DoubleSupplier get, DoubleConsumer set) {
+    private record Slider(double y, int row, DoubleSupplier get, DoubleConsumer set) {
     }
 
     private final BaseScreen previous;
+    /** The fish on the music and sound sliders of each place, in map order. */
+    private static final FishSpecies[][] SLIDER_FISH = {
+        {FishSpecies.CLOWNFISH, FishSpecies.PUFFERFISH},
+        {FishSpecies.GROUPER, FishSpecies.SEA_BASS},
+        {FishSpecies.JELLYFISH, FishSpecies.ANGLERFISH}
+    };
+
     private final Slider[] sliders = {
-        new Slider(ROW_Y, FishSpecies.SALMON, Audio::getMusicVolume, Audio::setMusicVolume),
-        new Slider(ROW_Y + ROW_GAP, FishSpecies.CLOWNFISH, Audio::getSfxVolume, Audio::setSfxVolume)
+        new Slider(ROW_Y, 0, Audio::getMusicVolume, Audio::setMusicVolume),
+        new Slider(ROW_Y + ROW_GAP, 1, Audio::getSfxVolume, Audio::setSfxVolume)
     };
     private Slider dragging;
     private boolean overBack;
@@ -78,7 +85,8 @@ public class SettingsScreen extends BaseScreen {
         }
         for (Slider slider : sliders) {
             double value = slider.get().getAsDouble();
-            SettingsArt.slider(g, SLIDER_FROM, SLIDER_TO, slider.y(), value, slider.fish(), time);
+            SettingsArt.slider(g, SLIDER_FROM, SLIDER_TO, slider.y(), value,
+                    SLIDER_FISH[Place.selected().map()][slider.row()], time);
             PixelText.plain(g, Math.round(value * 100) + "%", 692, slider.y() - 7, 2, CREAM);
         }
         // a long name, as the Thai ones can be, is drawn smaller so that it stays between the arrows

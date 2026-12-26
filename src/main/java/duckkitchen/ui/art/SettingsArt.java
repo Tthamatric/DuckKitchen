@@ -30,9 +30,6 @@ public final class SettingsArt {
     private static final Map<Integer, Image> PLANTS = new HashMap<>();
     private static final Map<Integer, Image> FRONTS = new HashMap<>();
 
-    /** The two moon jellies of the deep, each on its own sheet so that it can bob. */
-    private static Image[] jellies;
-
     /** Rings of two sizes. */
     private static final Image[] BUBBLES = new Image[2];
 
@@ -60,15 +57,17 @@ public final class SettingsArt {
         if (map == 0) {
             // a turtle paddles all the way across, behind the sign
             TurtleSwim.one(g, 0, GameClock.Phase.NOON, (time * 34 + Math.sin(time * Math.PI) * 9) % 1300 - 160,
-                    292 + Math.sin(time * Math.PI / 2) * 10, 2, true, Math.cos(time * Math.PI / 2) * 6, time);
+                    150 + Math.sin(time * Math.PI / 2) * 10, 2, true, Math.cos(time * Math.PI / 2) * 6, time);
         }
         if (map == 2) {
-            jellies(g, time);
             sparks(g, time);
         }
         swimmers(g, map, time);
-        sway(g, PLANTS.computeIfAbsent(map, key -> plants(key).image()), map == 1 ? 3 : 1.5, time);
-        CellGrid.stamp(g, FRONTS.computeIfAbsent(map, key -> front(key).image()), 0, 0, CELL);
+        if (map == 1) {
+            sway(g, PLANTS.computeIfAbsent(map, key -> plants(key).image()), 3, time);
+            CellGrid.stamp(g, FRONTS.computeIfAbsent(map, key -> front(key).image()), 0, 0, CELL);
+        }
+        SettingsSea.draw(g, map, time);
         bubbles(g, time);
         CellGrid.stamp(g, SIGNS[lit], 0, 0, CELL);
     }
@@ -105,25 +104,27 @@ public final class SettingsArt {
     /** The little fish of the place, going to and fro beside the sign. */
     private static void swimmers(GraphicsContext g, int map, double time) {
         if (map == 0) {
-            TitleArt.fish(g, FishSpecies.CLOWNFISH, 70, 190, 60, 52, 0.7, time);
-            TitleArt.fish(g, FishSpecies.CLOWNFISH, 74, 250, 46, 58, 0.9, time + 2);
-            TitleArt.fish(g, FishSpecies.SALMON, 830, 138, 66, 42, 0.5, time + 1);
-            TitleArt.fish(g, FishSpecies.SARDINE, 850, 220, 50, 50, 0.8, time + 4);
+            little(g, FishSpecies.CLOWNFISH, 70, 190, 60, true, time);
+            little(g, FishSpecies.CLOWNFISH, 74, 250, 46, true, time + 2);
+            little(g, FishSpecies.SALMON, 830, 138, 66, false, time + 1);
+            little(g, FishSpecies.SARDINE, 850, 220, 50, false, time + 4);
         } else if (map == 1) {
             for (int k = 0; k < 3; k++) {
-                TitleArt.fish(g, FishSpecies.SARDINE, 840 + k % 2 * 24, 128 + k * 32, 54 - k * 6, 44, 0.8,
-                        time + k * 0.6);
+                little(g, FishSpecies.SARDINE, 840 + k % 2 * 24, 128 + k * 32, 54 - k * 6, false, time + k * 0.6);
             }
-            TitleArt.fish(g, FishSpecies.SEA_BASS, 70, 168, 62, 50, 0.45, time + 3);
+            little(g, FishSpecies.SEA_BASS, 70, 168, 62, true, time + 3);
         }
+    }
+
+    private static void little(GraphicsContext g, FishSpecies fish, double x, double y, double wide,
+            boolean right, double time) {
+        SettingsSea.swimmer(g, fish, x + Math.sin(time * 0.7 + y) * 20, y + Math.sin(time * 1.2 + x) * 6, wide,
+                right, 0.94, time);
     }
 
     private static void draw(GraphicsContext g, FishSpecies fish, double x, double y, double wide,
             boolean right, double time) {
-        Image image = Sprites.swimming(fish, 0, (int) (time * 8) % 8);
-        double high = wide * image.getHeight() / image.getWidth();
-        // the picture looks left
-        g.drawImage(image, right ? x + wide : x, y, right ? -wide : wide, high);
+        SettingsSea.swimmer(g, fish, x + wide / 2, y + wide / 4, wide, right, 1, time);
     }
 
     /** Draws a sheet strip by strip, each pushed aside by the current, the foot standing still. */
@@ -133,21 +134,6 @@ public final class SettingsArt {
             double aside = Math.round(Math.sin(time * 1.6 + row * 0.07) * reach * height) * CELL;
             g.drawImage(sheet, 0, row, sheet.getWidth(), 2, aside, row * CELL,
                     sheet.getWidth() * CELL, 2 * CELL);
-        }
-    }
-
-    private static void jellies(GraphicsContext g, double time) {
-        if (jellies == null) {
-            int water = argb("#161c50");
-            CellGrid left = new CellGrid(320, 180);
-            set(left, DeepTitleArt.jelly(48, "#b068e8", "#e8c0ff", "#7840b0", "#f0a0e8"), 30, 122, 1, water, 0, false);
-            CellGrid right = new CellGrid(320, 180);
-            set(right, DeepTitleArt.jelly(36, "#38b8d8", "#b0f4ff", "#2478a0", "#80e8f0"), 294, 100, 1, water, 0.1, true);
-            jellies = new Image[] {left.image(), right.image()};
-        }
-        for (int i = 0; i < 2; i++) {
-            CellGrid.stamp(g, jellies[i], Math.round(Math.sin(time * 0.5 + i * 2) * 3) * CELL,
-                    Math.round(Math.sin(time * 1.1 + i * 3) * 7) * CELL, CELL);
         }
     }
 
@@ -211,15 +197,14 @@ public final class SettingsArt {
             g.setFill(Color.web("#eaffff", 0.85 - k * 0.18));
             g.fillRect(at - 50 - k * 22, y - 10 - k % 2 * 7, 6 - k, 6 - k);
         }
-        Image image = Sprites.swimming(fish, 0, (int) (time * 8) % 8);
-        double width = 92;
-        double height = width * image.getHeight() / image.getWidth();
-        g.save();
-        // the picture looks left, and here it swims to the right
-        g.translate(at, y);
-        g.scale(-1, 1);
-        g.drawImage(image, -width / 2, -height / 2, width, height);
-        g.restore();
+        if (fish == FishSpecies.JELLYFISH) {
+            // the game's own jellyfish, the one that is cooked
+            Image jelly = Sprites.swimming(fish, 0, (int) (time * 8));
+            double high = 76 * jelly.getHeight() / jelly.getWidth();
+            g.drawImage(jelly, Math.round(at - 38), Math.round(y - high / 2), 76, high);
+        } else {
+            SettingsSea.swimmer(g, fish, at, y, 92, true, 1, time);
+        }
     }
 
     private static CellGrid sea(int map) {
@@ -261,12 +246,6 @@ public final class SettingsArt {
         set(g, ReefMap.crystal(0, "#7c64d8", 3), 40, 168, 1.3, water, 0.5, false);
         set(g, ReefMap.crystal(0, "#4c8cd8", 7), 282, 168, 1.5, water, 0.5, false);
         floor(g, "#2c2c5c", "#8c8cd8", 169, 163, 171, 167, 172, 164, 170);
-        light(g, 24, 160, 40, "#c48cff", 0.5);
-        light(g, 296, 160, 42, "#6ce0f0", 0.5);
-        set(g, ReefMap.crystal(0, "#c48cff", 1), 20, 178, 1, water, 0, false);
-        set(g, ReefMap.shroom(0, "#5ce0d0", 2), 50, 180, 0.85, water, 0, false);
-        set(g, ReefMap.crystal(0, "#6ce0f0", 5), 298, 178, 1, water, 0, true);
-        set(g, ReefMap.shroom(0, "#ff8cd0", 4), 268, 180, 0.8, water, 0, true);
         light(g, 30, 84, 30, "#d49cff", 0.45);
         light(g, 292, 70, 26, "#7cf0e0", 0.45);
         return g;
@@ -275,15 +254,7 @@ public final class SettingsArt {
     /** What sways with the water, on a clear sheet. */
     private static CellGrid plants(int map) {
         CellGrid g = new CellGrid(320, 180);
-        if (map == 0) {
-            int water = argb("#4cc4d8");
-            set(g, DeepMap.coral(2, 2, 5, 52), 20, 172, 1, water, 0.08, false);
-            set(g, DeepMap.coral(0, 0, 3, 48), 46, 177, 1, water, 0, false);
-            set(g, DeepMap.coral(3, 4, 9, 40), 14, 180, 1, water, 0, false);
-            set(g, DeepMap.coral(4, 5, 4, 56), 302, 172, 1, water, 0.08, false);
-            set(g, DeepMap.coral(1, 1, 8, 40), 274, 178, 1, water, 0, false);
-            set(g, DeepMap.coral(3, 3, 2, 34), 308, 180, 1, water, 0, false);
-        } else if (map == 1) {
+        if (map == 1) {
             int water = argb("#2b6c8c");
             set(g, BayMap.kelp(100, 3), 304, 178, 1, water, 0.25, false);
             set(g, BayMap.kelp(66, 8), 284, 180, 1, water, 0, true);
@@ -300,7 +271,6 @@ public final class SettingsArt {
             int water = argb("#2b6c8c");
             set(g, PlaceProps.art(7), 44, 178, 0.62, water, 0.05, false);
             set(g, BayMap.brainCoral("#8c6494"), 304, 180, 1, water, 0, false);
-            anchor(g);
         }
         return g;
     }
@@ -429,23 +399,6 @@ public final class SettingsArt {
         for (int i = 0; i < 90; i++) {
             soft(g, i * 47 % 320, 170 + i * 29 % 10, argb(speck), 0.6);
         }
-    }
-
-    /** An old anchor standing in the sand. */
-    private static void anchor(CellGrid g) {
-        int iron = argb("#8c8ca0");
-        DockArt.piece(g, m -> {
-            m.line(276, 128, 276, 170, 4, iron);
-            m.line(266, 138, 286, 138, 3, iron);
-            for (int k = 0; k <= 20; k++) {
-                double a = Math.PI * k / 20;
-                m.oval(276 + Math.cos(a) * 17, 158 + Math.sin(a) * 14, 2.2, 2.2, iron);
-            }
-            for (int k = 0; k < 24; k++) {
-                double a = Math.PI * k / 12;
-                m.oval(276 + Math.cos(a) * 5, 123 + Math.sin(a) * 5, 1.2, 1.2, iron);
-            }
-        });
     }
 
     private static void arrow(CellGrid g, int x, int y, int way) {

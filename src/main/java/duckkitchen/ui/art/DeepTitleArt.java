@@ -188,7 +188,7 @@ final class DeepTitleArt {
     }
 
     /** A round whale side on, head to the left, shaded and glossed as the turtle is. */
-    private static CellGrid wholeWhale() {
+    static CellGrid wholeWhale() {
         int ink = Solid.c("#141840");
         CellGrid g = new CellGrid(142, 80);
         // the flukes, lit along their upper edges

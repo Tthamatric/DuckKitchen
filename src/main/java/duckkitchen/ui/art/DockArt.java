@@ -799,7 +799,7 @@ public final class DockArt {
     }
 
     /** A wider rock carrying crystals of many kinds: spires, leaning blades, needles and cut gems. */
-    private static void isle(CellGrid into, int x, int y) {
+    static void isle(CellGrid into, int x, int y) {
         // across, foot, width, height, how far the tip leans, then lit, middle and shaded faces
         shard(into, x - 22, y + 1, 7, 22, -6, "#ffc8ec", "#f078c8", "#a84890");
         shard(into, x - 11, y + 2, 10, 30, -2, "#e0b0ff", "#b068f0", "#7040b0");

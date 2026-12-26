@@ -1,5 +1,6 @@
 package duckkitchen.ui.art;
 
+import duckkitchen.logic.creature.FishSpecies;
 import static duckkitchen.ui.art.DeepMap.finish;
 import static duckkitchen.ui.art.GearArt.rod3;
 import static duckkitchen.ui.art.GearArt.slab3;
@@ -52,10 +53,64 @@ final class WreckTitleArt {
     /** What floats, lurks and haunts, drawn in front of everything on the pier. */
     static void front(GraphicsContext g, double t) {
         TitleArt.seat(g, TitleArt.frame("tentacle a", false, t, at -> tentacle(at, 1)), 197, 165, 5, t, false);
-        TitleArt.seat(g, TitleArt.frame("tentacle b", false, t, at -> tentacle(at, -1)), 268, 170, 5, t, false);
+        catcher(g, t);
         double lift = Math.round(TitleArt.wave(t, 1, 4) * 2) * 2;
         afloat(g, t, TitleArt.frame("sea bottle", false, 0, at -> bottle()).image(), 318, 520 + lift, 3, 3);
         haunt(g, 70, 158, t);
+    }
+
+    /**
+     * The kraken's second arm. Once in a while a fish leaps past it: the arm curls over the fish, drags
+     * it far down under the water until it is lost to sight, and comes back up alone.
+     */
+    private static void catcher(GraphicsContext g, double t) {
+        double u = SettingsSea.strike(t, 20, 0.25);
+        boolean on = u >= 0 && u < 4.9;
+        double pulled = !on ? 0 : u < 3.8 ? SettingsSea.ease((u - 1.5) / 2.0) : 1 - SettingsSea.ease((u - 3.8));
+        int down = (int) Math.round(pulled * 52); // cells
+        TitleArt.Frame arm = TitleArt.frame("tentacle b", false, t, at -> tentacle(at, -1));
+        double leap = Math.min(1, u / 0.9);
+        double x = 758 + leap * 70;
+        double y = u < 0.9 ? 515 - 128 * leap - Math.sin(leap * Math.PI) * 46 : 387 + down * 3;
+        boolean fish = on && u < 3.7;
+        boolean right = !(u > 0.9 && (int) (u * 9) % 2 == 0);
+        if (fish) {
+            g.save();
+            g.beginPath();
+            g.rect(0, 0, 960, 510); // above the water
+            g.clip();
+            SettingsSea.swimmer(g, FishSpecies.SALMON, x, y, 54, right, 1, t);
+            g.restore();
+        }
+        TitleArt.seat(g, arm, 268, 170, 5 + down, t, false);
+        if (!on) {
+            return;
+        }
+        // under the surface the arm and the fish still show, dimmer the deeper they go
+        double dim = 1 - SettingsSea.ease((u - 2.9) / 0.8);
+        if (dim > 0) {
+            g.save();
+            g.beginPath();
+            g.rect(0, 510, 960, 30);
+            g.clip();
+            g.setGlobalAlpha(0.4 * dim);
+            g.drawImage(arm.image(), 804, 351 + down * 3, arm.grid().wide * 3, arm.grid().high * 3);
+            g.setGlobalAlpha(1);
+            if (fish) {
+                SettingsSea.swimmer(g, FishSpecies.SALMON, x, y, 54, right, 0.7 * dim, t);
+            }
+            g.restore();
+        }
+        // water thrown up where the fish leaves, where it is taken under, and as the arm returns
+        double[][] splashes = {{758, u}, {846, u - 2.3}, {846, u - 3.9}};
+        for (double[] splash : splashes) {
+            double age = splash[1] / 0.8;
+            for (int k = 0; age >= 0 && age < 1 && k < 14; k++) {
+                g.setFill(Color.web("#f4fcff", 0.9 * (1 - age)));
+                g.fillRect(Math.floor((splash[0] + Math.cos(k * 2.4) * (8 + age * 46)) / 3) * 3,
+                        Math.floor((510 - Math.sin(age * Math.PI) * (8 + k % 5 * 9)) / 3) * 3, 6, 6);
+            }
+        }
     }
 
     /**
@@ -486,9 +541,14 @@ final class WreckTitleArt {
 
     /** One of the kraken's arms curling out of the water, drawn as its meat is; {@code turn} mirrors it. */
     static CellGrid tentacle(double t, int turn) {
-        CellGrid g = new CellGrid(44, 58);
+        return tentacle(t, turn, 0);
+    }
+
+    /** The same arm with a longer root, {@code more} cells further down. */
+    static CellGrid tentacle(double t, int turn, int more) {
+        CellGrid g = new CellGrid(44, 58 + more);
         double sway = TitleArt.wave(t, 1, turn) * 3;
-        double[] arm = bez(7.5, 3.8, 22 - turn * 2, 62, 22 - turn * 16, 40, 22 + turn * 6 + sway, 30,
+        double[] arm = bez(7.5, 3.8, 22 - turn * 2, 62 + more, 22 - turn * 16, 40 + more * 0.6, 22 + turn * 6 + sway, 30,
                 22 + turn * 1 + sway, 13);
         double[] curl = bez(3.8, 1, 22 + turn + sway, 13, 22 - turn * 2 + sway, 1, 22 + turn * 15 + sway, 1,
                 22 + turn * 13 + sway, 14);

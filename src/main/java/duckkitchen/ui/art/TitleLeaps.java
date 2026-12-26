@@ -87,7 +87,7 @@ final class TitleLeaps {
     }
 
     /** The art at the size it is drawn: every source pixel counts, so thin lines do not break up. */
-    private static Image shrunk(Image art, int wide, int high) {
+    static Image shrunk(Image art, int wide, int high) {
         return SMALLER.computeIfAbsent(System.identityHashCode(art) + ":" + wide + "x" + high, key -> {
             var from = art.getPixelReader();
             var out = new javafx.scene.image.WritableImage(wide, high);
