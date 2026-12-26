@@ -112,7 +112,9 @@ public final class DockArt {
             s.reflect();
         }
         s.near();
-        s.lamps();
+        if (mirror) {
+            s.lamps();
+        }
         if (snow) {
             s.snowman();
         }
@@ -125,6 +127,7 @@ public final class DockArt {
     /** @return the place's own things as bold as they are painted, for the title screen */
     static CellGrid farPlace(int map, int time) {
         DockArt s = new DockArt(map, time, false, false, 0);
+        s.forTitle = true;
         CellGrid sheet = s.fresh();
         s.place();
         return sheet;
@@ -298,7 +301,7 @@ public final class DockArt {
             cap(m);
         }
         int tint = c(dawn ? "#c8a0d0" : by("#ffffff", "#c85c6c", "#0e1640"));
-        double t = dawn ? 0.13 : phase == 0 ? 0 : phase == 1 ? 0.14 : 0.42;
+        double t = dawn ? 0.13 : phase == 0 ? 0 : phase == 1 ? 0.14 : forTitle ? 0.16 : 0.42;
         if (wet) {
             tint = mix(tint, c("#40546c"), phase == 2 ? 0.2 : 0.8);
             t = Math.max(t, 0.18);
@@ -769,16 +772,149 @@ public final class DockArt {
         }
     }
 
+    private boolean forTitle;
+
+    /** A rock in the sea with cut crystals standing on it and small glowing mushrooms. */
+    private static void islet(CellGrid into, int x, int y) {
+        // left, width, height, and its three tones
+        crystal(into, x - 13, y + 2, 6, 15, "#c070f0", "#e0b0ff", "#8048b8");
+        crystal(into, x - 5, y + 2, 9, 28, "#38d0d8", "#98f8f0", "#1c8ca8");
+        crystal(into, x + 5, y + 2, 6, 19, "#7888f8", "#b8c8ff", "#4854b0");
+        crystal(into, x + 11, y + 3, 4, 10, "#f078c8", "#ffb8e8", "#a84890");
+        CellGrid rock = new CellGrid(40, 12);
+        GearArt.slab3(rock, "#3c3470", 2, 10, 5, 4, 11, 2, 19, 4, 26, 1, 34, 3, 38, 10);
+        rock.outline(c("#1d1430"));
+        rock.line(7, 4, 13, 3, 1, c("#8880c8"));
+        rock.line(23, 4, 31, 3, 1, c("#8880c8"));
+        rock.line(16, 6, 18, 9, 1, c("#241c48"));
+        lay(into, rock, x - 20, y - 2);
+        for (int[] at : new int[][] {{-14, 2}, {14, 3}, {-2, 5}}) {
+            into.box(x + at[0], y + at[1], 1, 3, c("#d8ccf0"));
+            into.box(x + at[0] - 2, y + at[1] - 1, 5, 2, c("#48e8d0"));
+            into.box(x + at[0] - 1, y + at[1] - 1, 1, 1, c("#ffffff"));
+        }
+    }
+
+    /** A wider rock carrying crystals of many kinds: spires, leaning blades, needles and cut gems. */
+    private static void isle(CellGrid into, int x, int y) {
+        // across, foot, width, height, how far the tip leans, then lit, middle and shaded faces
+        shard(into, x - 22, y + 1, 7, 22, -6, "#ffc8ec", "#f078c8", "#a84890");
+        shard(into, x - 11, y + 2, 10, 30, -2, "#e0b0ff", "#b068f0", "#7040b0");
+        shard(into, x + 1, y + 2, 12, 45, 1, "#b0fff8", "#38d0d8", "#1c84a4");
+        shard(into, x + 13, y + 2, 8, 34, 4, "#c0d0ff", "#7080f8", "#4050b0");
+        shard(into, x + 23, y + 3, 6, 24, 9, "#c8ffd0", "#48d890", "#208860");
+        // a spray of fine needles, clear of the whale's tail
+        for (int[] n : new int[][] {{14, 20, -5}, {19, 27, -1}, {24, 18, 3}}) {
+            shard(into, x + n[0], y + 4, 3, n[1], n[2], "#fff0b0", "#f8c848", "#b88820");
+        }
+        CellGrid rock = new CellGrid(68, 14);
+        GearArt.slab3(rock, "#3c3470", 2, 12, 6, 6, 14, 3, 24, 5, 34, 1, 48, 4, 58, 3, 66, 12);
+        rock.outline(c("#1d1430"));
+        rock.line(9, 6, 18, 4, 1, c("#8880c8"));
+        rock.line(30, 5, 42, 3, 1, c("#8880c8"));
+        rock.line(50, 6, 58, 5, 1, c("#8880c8"));
+        rock.line(22, 7, 25, 11, 1, c("#241c48"));
+        rock.line(46, 7, 43, 11, 1, c("#241c48"));
+        lay(into, rock, x - 34, y - 2);
+        // cut gems half sunk in the front of the rock
+        gem(into, x + 9, y + 8, 8, "#ffd0e8", "#f86098", "#a83868");
+        gem(into, x + 23, y + 8, 6, "#d0ffe8", "#30d8a8", "#108868");
+        gem(into, x + 17, y + 11, 4, "#fff4c0", "#f8b838", "#a87018");
+        for (int[] at : new int[][] {{-26, 2}, {-10, 6}, {14, 5}, {28, 3}}) {
+            into.box(x + at[0], y + at[1], 1, 3, c("#d8ccf0"));
+            into.box(x + at[0] - 2, y + at[1] - 1, 5, 2, c("#48e8d0"));
+            into.box(x + at[0] - 1, y + at[1] - 1, 1, 1, c("#ffffff"));
+        }
+    }
+
+    /** A crystal that may lean: its foot stays put and its tip is pushed aside. */
+    private static void shard(CellGrid into, int middle, int foot, int wide, int high, int lean, String lit,
+            String mid, String dim) {
+        int pad = Math.abs(lean) + 2;
+        CellGrid g = new CellGrid(wide + pad * 2, high + 3);
+        double left = pad;
+        double cap = Math.max(2, wide * 0.75);
+        double shoulder = lean * (1 - cap / high);
+        GearArt.slab3(g, mid, left, high + 1, left + shoulder, cap + 1, left + wide / 2.0 + lean, 1,
+                left + wide + shoulder, cap + 1, left + wide, high + 1);
+        g.outline(c("#1d1430"));
+        for (int y = 1; y <= high + 1; y++) {
+            double middleHere = left + wide / 2.0 + lean * (1 - (double) y / high);
+            for (int x = 0; x < g.wide; x++) {
+                int col = g.get(x, y);
+                if (col != 0 && col != c("#1d1430")) {
+                    String face = x + 0.5 < middleHere - 1 ? lit : x + 0.5 > middleHere + 1 ? dim : mid;
+                    g.put(x, y, c(face));
+                }
+            }
+        }
+        g.line((int) (left + wide / 2.0 + lean), 2, (int) (left + wide / 2.0), high - 1, 1, c("#ffffff"));
+        g.box((int) left + 2, (int) (high * 0.55), 1, 3, c("#ffffff"));
+        lay(into, g, middle - pad - wide / 2, foot - high - 1);
+    }
+
+    /** A round cut gem: a flat top facet and dark lower ones. */
+    private static void gem(CellGrid into, int middle, int foot, int r, String lit, String mid, String dim) {
+        CellGrid g = new CellGrid(r * 2 + 3, r * 2 + 1);
+        GearArt.slab3(g, mid, 1, r, r * 0.6, 1, r * 1.4 + 1, 1, r * 2 + 1, r, r + 1, r * 2);
+        g.outline(c("#1d1430"));
+        for (int y = 1; y < r * 2; y++) {
+            for (int x = 1; x <= r * 2; x++) {
+                int col = g.get(x, y);
+                if (col != 0 && col != c("#1d1430")) {
+                    g.put(x, y, c(y < r && Math.abs(x - r - 1) < r * 0.6 ? lit : x > r + 1 ? dim : mid));
+                }
+            }
+        }
+        g.line(2, r, r * 2, r, 1, c("#1d1430"));
+        g.box(r - 1, 2, 2, 1, c("#ffffff"));
+        lay(into, g, middle - r - 1, foot - r * 2);
+    }
+
+    /** A cut crystal: a lit face, a shaded face, a bright ridge between them. */
+    private static void crystal(CellGrid into, int left, int foot, int wide, int high, String mid, String lit,
+            String dim) {
+        CellGrid g = new CellGrid(wide + 2, high + 2);
+        double m = wide / 2.0 + 1;
+        double cap = wide * 0.7 + 1;
+        GearArt.slab3(g, mid, 1, high, 1, cap, m, 1, wide, cap, wide, high);
+        g.outline(c("#1d1430"));
+        for (int y = 2; y <= high; y++) {
+            for (int x = 1; x <= wide; x++) {
+                if (g.get(x, y) != 0 && g.get(x, y) != c("#1d1430")) {
+                    g.put(x, y, c(x < m - 1 ? lit : x > m ? dim : mid));
+                }
+            }
+        }
+        g.line((int) m, 2, (int) m, high - 1, 1, c("#ffffff"));
+        lay(into, g, left, foot - high);
+    }
+
+    private static void lay(CellGrid into, CellGrid part, int left, int top) {
+        for (int x = 0; x < part.wide; x++) {
+            for (int y = 0; y < part.high; y++) {
+                if (part.get(x, y) != 0 && x + left >= 0 && y + top >= 0 && x + left < into.wide
+                        && y + top < into.high) {
+                    into.put(x + left, y + top, part.get(x, y));
+                }
+            }
+        }
+    }
+
     /** Glowing Deep: crystals on dark rocks and drifting sparks. */
     private void deep() {
-        for (int[] at : new int[][] {{18, 103}, {146, 104}, {176, 106}}) {
+        // the title's signs stand in the middle, so there the two far islets move out to the right
+        // on the title: one a little out from behind the duck, and the other two grown into one
+        int[][] spots = forTitle ? new int[][] {{63, 103}, {246, 106}}
+                : new int[][] {{18, 103}, {146, 104}, {176, 106}};
+        for (int[] at : spots) {
             glow(back, at[0], at[1] - 12, 26, "#7ce8ff", phase == 2 ? 0.45 : 0.24);
             thing(back, m -> {
-                part(m, "#3c3468", Look.ROUND, s -> s.oval(at[0], at[1], 18, 7, 1));
-                part(m, "#6ce0f0", Look.ROUND, s -> s.poly(1, at[0] - 5, at[1] - 2, at[0] - 3, at[1] - 28, at[0] + 3, at[1] - 22, at[0] + 4, at[1] - 2));
-                part(m, "#c48cff", Look.ROUND, s -> s.poly(1, at[0] + 4, at[1] - 1, at[0] + 10, at[1] - 17, at[0] + 14, at[1] - 12, at[0] + 11, at[1]));
-                part(m, "#ff9cdc", Look.ROUND, s -> s.poly(1, at[0] - 13, at[1], at[0] - 11, at[1] - 13, at[0] - 6, at[1] - 9, at[0] - 6, at[1] - 1));
-                m.box(at[0] - 2, at[1] - 23, 1, 12, c("#ffffff"));
+                if (at[0] == 246) {
+                    isle(m, at[0], at[1]);
+                } else {
+                    islet(m, at[0], at[1]);
+                }
             });
         }
         String[] hues = {"#7cf0e0", "#d49cff", "#ff9cdc"};

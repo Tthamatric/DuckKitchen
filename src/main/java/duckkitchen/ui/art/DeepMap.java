@@ -259,38 +259,7 @@ final class DeepMap {
     }
 
     static CellGrid moonJelly() {
-        CellGrid g = new CellGrid(92, 140);
-        for (int i = 0; i < 9; i++) {
-            double x = 14 + i * 8, end = 96 + (i * 37 % 40), sway = i % 2 == 0 ? 9 : -9;
-            rod3(g, i % 2 == 0 ? "#c890e8" : "#e8a8e0", false, bez(1.6, 0.6, x, 40, x + sway, 66, x - sway, 90,
-                    x + sway * 0.4, end));
-        }
-        for (int i = 0; i < 4; i++) {
-            double x = 30 + i * 11;
-            rod3(g, "#f4c8f0", false, bez(4.5, 1, x, 40, x - 10, 62, x + 12, 76, x - 4 + i * 2, 104 - i % 2 * 12));
-        }
-        egg(g, "#d8a0ec", 46, 34, 42, 31);
-        for (int x = 0; x < 92; x++) {
-            for (int y = 40; y < 70; y++) {
-                if (g.get(x, y) != 0 && y > 44 + 4 * Math.abs(Math.sin(x * 0.21)) && Math.hypot((x - 46) / 42.0,
-                        (y - 34) / 31.0) < 1 && Math.hypot((x - 46) / 36.0, (y - 56) / 17.0) < 1) {
-                    g.put(x, y, mix(g.get(x, y), c("#40206c"), 0.45));
-                }
-            }
-        }
-        for (int[] at : new int[][] {{46, 17}, {32, 27}, {60, 27}, {46, 37}}) {
-            double out = Math.atan2(at[1] - 27, at[0] - 46);
-            for (double a = out - 2.2; a < out + 2.2; a += 0.12) {
-                g.put((int) (at[0] + Math.cos(a) * 7), (int) (at[1] + Math.sin(a) * 5), c("#fff0ff"));
-                g.put((int) (at[0] + Math.cos(a) * 6), (int) (at[1] + Math.sin(a) * 4), c("#f0c0f8"));
-            }
-        }
-        for (int i = -3; i <= 3; i++) {
-            mark(g, SHINE, 0.25, 46 + i * 3, 30, 46 + i * 13, 50 - Math.abs(i) * 2);
-        }
-        gloss(g, 26, 16, 10, 6);
-        finish(g, "#241050");
-        return g;
+        return DeepTitleArt.jelly(90, "#b068e8", "#e8c0ff", "#7840b0", "#f0a0e8");
     }
 
     /** Mock switch: the far, middle and near layers that give the deep its depth. */

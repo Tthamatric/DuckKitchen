@@ -140,9 +140,9 @@ public final class SettingsArt {
         if (jellies == null) {
             int water = argb("#161c50");
             CellGrid left = new CellGrid(320, 180);
-            set(left, DeepMap.moonJelly(), 30, 122, 0.52, water, 0, false);
+            set(left, DeepTitleArt.jelly(48, "#b068e8", "#e8c0ff", "#7840b0", "#f0a0e8"), 30, 122, 1, water, 0, false);
             CellGrid right = new CellGrid(320, 180);
-            set(right, DeepMap.moonJelly(), 294, 100, 0.4, water, 0.1, true);
+            set(right, DeepTitleArt.jelly(36, "#38b8d8", "#b0f4ff", "#2478a0", "#80e8f0"), 294, 100, 1, water, 0.1, true);
             jellies = new Image[] {left.image(), right.image()};
         }
         for (int i = 0; i < 2; i++) {

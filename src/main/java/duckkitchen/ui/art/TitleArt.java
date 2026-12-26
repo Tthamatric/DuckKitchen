@@ -96,6 +96,9 @@ public final class TitleArt {
         CellGrid.stamp(g, layers[0], 0, 0, CELL);
         double width = layers[1].getWidth() * CELL;
         double drift = Math.floor(t * 18 / CELL) * CELL % width;
+        if (map == NIGHT) {
+            DeepTitleArt.sky(g, t);
+        }
         CellGrid.stamp(g, layers[1], drift - width, 42, CELL);
         CellGrid.stamp(g, layers[1], drift, 42, CELL);
         if (night) {
@@ -111,6 +114,7 @@ public final class TitleArt {
         } else {
             double ride = Math.round(Math.sin(t * Math.PI / 2)) * (double) CELL;
             DeepTitleArt.crystals(g, layers[4], ride, t);
+            DeepTitleArt.shimmer(g, t);
             DeepTitleArt.whale(g, t);
             DeepTitleArt.under(g, t);
         }
