@@ -2,10 +2,13 @@ package duckkitchen.ui.art;
 
 import static duckkitchen.ui.art.CellGrid.argb;
 
+import duckkitchen.logic.creature.FishCategory;
 import duckkitchen.logic.creature.FishSpecies;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.SplittableRandom;
+import java.util.stream.Stream;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
@@ -55,9 +58,14 @@ final class SettingsSea {
      */
     static void swimmer(GraphicsContext g, FishSpecies species, double x, double y, double wide, boolean right,
             double alpha, double t) {
+        swimmer(g, species, species == FishSpecies.ANGLERFISH ? 1 : 0, x, y, wide, right, alpha, t);
+    }
+
+    static void swimmer(GraphicsContext g, FishSpecies species, int skin, double x, double y, double wide,
+            boolean right, double alpha, double t) {
         int across = (int) Math.round(wide);
-        Image art = STRAIGHT.computeIfAbsent(species.name() + across, key -> {
-            Image full = Sprites.creature(species, species == FishSpecies.ANGLERFISH ? 1 : 0);
+        Image art = STRAIGHT.computeIfAbsent(species.name() + skin + " " + across, key -> {
+            Image full = Sprites.creature(species, skin);
             return TitleLeaps.shrunk(full, across, (int) Math.round(across * full.getHeight() / full.getWidth()));
         });
         double w = art.getWidth();
@@ -236,6 +244,30 @@ final class SettingsSea {
         return t % spell - 2;
     }
 
+    /** The fish one strike takes: its kind, its colours and how long it is drawn. */
+    record Prey(FishSpecies species, int skin, int wide) {
+    }
+
+    /** What the arm can drag under: small, middling and slender fish, and shrimp. Big ones it leaves be. */
+    private static final List<FishSpecies> CATCHABLE = Stream.of(FishSpecies.values())
+            .filter(f -> f.getCategory() == FishCategory.SMALL || f.getCategory() == FishCategory.MEDIUM
+                    || f.getCategory() == FishCategory.SLENDER || f == FishSpecies.SHRIMP)
+            .filter(f -> f != FishSpecies.JELLYFISH && f != FishSpecies.SEAHORSE) // neither leaps
+            .toList();
+
+    /** The fish of the spell that {@code t} is in, the same from its first moment to its last. */
+    static Prey prey(double t, double every) {
+        SplittableRandom luck = new SplittableRandom(SEED * 31 + (long) (t / (ALWAYS ? 8 : every)));
+        FishSpecies species = CATCHABLE.get(luck.nextInt(CATCHABLE.size()));
+        int wide = switch (species.getCategory()) {
+            case SMALL -> 46;
+            case SLENDER -> 74;
+            case SHRIMP_CRAB -> 48;
+            default -> 60;
+        };
+        return new Prey(species, luck.nextInt(3), wide);
+    }
+
     /**
      * The surprise in the bay: once in a while a fish strays too near the sand, and the kraken's arm
      * comes up, curls over it and pulls it under. Between times nothing shows.
@@ -245,8 +277,7 @@ final class SettingsSea {
         if (u < 0 || u > 5) {
             return;
         }
-        FishSpecies[] strays = {FishSpecies.SARDINE, FishSpecies.SALMON, FishSpecies.SEA_BASS};
-        FishSpecies stray = strays[(int) (t / 12) % strays.length];
+        Prey stray = prey(t, 12);
         double fishX = u < 2.2 ? 1000 - ease(u / 2.2) * 132 : 868;
         double fishY = 296;
         double top = u < 1.3 ? 640 : 640 - ease((u - 1.3) / 0.9) * 380;
@@ -259,11 +290,11 @@ final class SettingsSea {
         }
         // the fish goes first, so that the arm lies over it
         if (u < 4.3) {
-            swimmer(g, stray, fishX, fishY, 60, u > 2.2 && (int) (u * 9) % 2 == 0, 1, t);
+            swimmer(g, stray.species(), stray.skin(), fishX, fishY, stray.wide(), u > 2.2 && (int) (u * 9) % 2 == 0, 1, t);
         }
         if (top < 620) {
             CellGrid.stamp(g, TitleArt.frame("bay arm", false, t, at -> WreckTitleArt.tentacle(at, 1, 34)).image(),
-                    Math.round((armX - 110) / 3) * 3, Math.round(top / 3) * 3, 3);
+                    Math.round((armX - 118) / 3) * 3, Math.round(top / 3) * 3, 3);
         }
         if (u > 3.9) {
             double age = (u - 3.9) / 1.1;

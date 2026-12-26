@@ -1,6 +1,5 @@
 package duckkitchen.ui.art;
 
-import duckkitchen.logic.creature.FishSpecies;
 import static duckkitchen.ui.art.DeepMap.finish;
 import static duckkitchen.ui.art.GearArt.rod3;
 import static duckkitchen.ui.art.GearArt.slab3;
@@ -68,9 +67,10 @@ final class WreckTitleArt {
         boolean on = u >= 0 && u < 4.9;
         double pulled = !on ? 0 : u < 3.8 ? SettingsSea.ease((u - 1.5) / 2.0) : 1 - SettingsSea.ease((u - 3.8));
         int down = (int) Math.round(pulled * 52); // cells
+        SettingsSea.Prey prey = SettingsSea.prey(t, 20);
         TitleArt.Frame arm = TitleArt.frame("tentacle b", false, t, at -> tentacle(at, -1));
         double leap = Math.min(1, u / 0.9);
-        double x = 758 + leap * 70;
+        double x = 758 + leap * 60;
         double y = u < 0.9 ? 515 - 128 * leap - Math.sin(leap * Math.PI) * 46 : 387 + down * 3;
         boolean fish = on && u < 3.7;
         boolean right = !(u > 0.9 && (int) (u * 9) % 2 == 0);
@@ -79,7 +79,7 @@ final class WreckTitleArt {
             g.beginPath();
             g.rect(0, 0, 960, 510); // above the water
             g.clip();
-            SettingsSea.swimmer(g, FishSpecies.SALMON, x, y, 54, right, 1, t);
+            SettingsSea.swimmer(g, prey.species(), prey.skin(), x, y, prey.wide(), right, 1, t);
             g.restore();
         }
         TitleArt.seat(g, arm, 268, 170, 5 + down, t, false);
@@ -97,7 +97,7 @@ final class WreckTitleArt {
             g.drawImage(arm.image(), 804, 351 + down * 3, arm.grid().wide * 3, arm.grid().high * 3);
             g.setGlobalAlpha(1);
             if (fish) {
-                SettingsSea.swimmer(g, FishSpecies.SALMON, x, y, 54, right, 0.7 * dim, t);
+                SettingsSea.swimmer(g, prey.species(), prey.skin(), x, y, prey.wide(), right, 0.7 * dim, t);
             }
             g.restore();
         }
