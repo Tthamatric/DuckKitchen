@@ -246,6 +246,11 @@ final class SettingsSea {
 
     /** The fish one strike takes: its kind, its colours and how long it is drawn. */
     record Prey(FishSpecies species, int skin, int wide) {
+        /** How far, in pixels toward the head, the middle of the body lies from the middle of the picture. */
+        double middle() {
+            // a shrimp's feelers reach far ahead of it
+            return wide * (species == FishSpecies.SHRIMP ? -0.12 : 0.08);
+        }
     }
 
     /** What the arm can drag under: small, middling and slender fish, and shrimp. Big ones it leaves be. */
@@ -262,7 +267,7 @@ final class SettingsSea {
         int wide = switch (species.getCategory()) {
             case SMALL -> 46;
             case SLENDER -> 74;
-            case SHRIMP_CRAB -> 48;
+            case SHRIMP_CRAB -> 62;
             default -> 60;
         };
         return new Prey(species, luck.nextInt(3), wide);
@@ -273,28 +278,36 @@ final class SettingsSea {
      * comes up, curls over it and pulls it under. Between times nothing shows.
      */
     private static void grab(GraphicsContext g, double t) {
-        double u = strike(t, 12, 0.35);
+        double u = strike(t, 8, 1);
         if (u < 0 || u > 5) {
             return;
         }
-        Prey stray = prey(t, 12);
-        double fishX = u < 2.2 ? 1000 - ease(u / 2.2) * 132 : 868;
-        double fishY = 296;
-        double top = u < 1.3 ? 640 : 640 - ease((u - 1.3) / 0.9) * 380;
-        double armX = 868;
+        Prey stray = prey(t, 8);
+        // held at the middle of the body, a little toward the head
+        double gripX = 868;
+        double gripY = 296;
+        double top = u < 1.3 ? 640 : 640 - ease((u - 1.3) / 0.9) * 383;
         if (u > 2.6) {
             double down = ease((u - 2.6) / 1.7);
-            fishY = 296 + down * 312;
-            fishX = armX = 868 + down * 8 + Math.sin(u * 30) * 4 * (1 - down);
-            top = fishY - 36;
+            gripY = 296 + down * 312;
+            gripX = 868 + down * 8 + Math.sin(u * 30) * 4 * (1 - down);
+            top = gripY - 33;
         }
-        // the fish goes first, so that the arm lies over it
-        if (u < 4.3) {
-            swimmer(g, stray.species(), stray.skin(), fishX, fishY, stray.wide(), u > 2.2 && (int) (u * 9) % 2 == 0, 1, t);
-        }
+        boolean held = u > 2.2 && u < 4.3;
+        int sway = WreckTitleArt.sway(t, 1);
+        double lead = u < 2.2 ? 1 - ease(u / 2.2) : 0;
         if (top < 620) {
             CellGrid.stamp(g, TitleArt.frame("bay arm", false, t, at -> WreckTitleArt.tentacle(at, 1, 34)).image(),
-                    Math.round((armX - 118) / 3) * 3, Math.round(top / 3) * 3, 3);
+                    Math.round((gripX - 99) / 3) * 3, Math.round(top / 3) * 3, 3);
+        }
+        // the fish lies over the arm, so that all of it shows, with one strap across its middle
+        if (u < 4.3) {
+            swimmer(g, stray.species(), stray.skin(), gripX + sway + stray.middle() + lead * 132,
+                    gripY + (held ? (int) (u * 9) % 2 * 3 : 0), stray.wide(), false, 1, t);
+        }
+        if (held) {
+            CellGrid.stamp(g, TitleArt.frame("grip right", false, 0, at -> WreckTitleArt.grip(1)).image(),
+                    Math.round((gripX + sway - 21) / 3) * 3, Math.round((gripY - 30) / 3) * 3, 3);
         }
         if (u > 3.9) {
             double age = (u - 3.9) / 1.1;

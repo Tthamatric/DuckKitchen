@@ -63,26 +63,37 @@ final class WreckTitleArt {
      * it far down under the water until it is lost to sight, and comes back up alone.
      */
     private static void catcher(GraphicsContext g, double t) {
-        double u = SettingsSea.strike(t, 20, 0.25);
+        double u = SettingsSea.strike(t, 10, 0.5);
         boolean on = u >= 0 && u < 4.9;
         double pulled = !on ? 0 : u < 3.8 ? SettingsSea.ease((u - 1.5) / 2.0) : 1 - SettingsSea.ease((u - 3.8));
         int down = (int) Math.round(pulled * 52); // cells
-        SettingsSea.Prey prey = SettingsSea.prey(t, 20);
+        SettingsSea.Prey prey = SettingsSea.prey(t, 10);
         TitleArt.Frame arm = TitleArt.frame("tentacle b", false, t, at -> tentacle(at, -1));
         double leap = Math.min(1, u / 0.9);
-        double x = 758 + leap * 60;
-        double y = u < 0.9 ? 515 - 128 * leap - Math.sin(leap * Math.PI) * 46 : 387 + down * 3;
+        int grip = 837 + sway(t, -1);
+        double x = 758 + leap * (grip - prey.middle() - 758);
+        double y = u < 0.9 ? 515 - 131 * leap - Math.sin(leap * Math.PI) * 46
+                : 384 + down * 3 + (int) (u * 9) % 2 * 3; // it struggles
         boolean fish = on && u < 3.7;
-        boolean right = !(u > 0.9 && (int) (u * 9) % 2 == 0);
+        TitleArt.seat(g, arm, 268, 170, 5 + down, t, false);
         if (fish) {
             g.save();
             g.beginPath();
             g.rect(0, 0, 960, 510); // above the water
             g.clip();
-            SettingsSea.swimmer(g, prey.species(), prey.skin(), x, y, prey.wide(), right, 1, t);
+            SettingsSea.swimmer(g, prey.species(), prey.skin(), x, y, prey.wide(), true, 1, t);
             g.restore();
         }
-        TitleArt.seat(g, arm, 268, 170, 5 + down, t, false);
+        Image band = TitleArt.frame("grip left", false, 0, at -> grip(-1)).image();
+        boolean held = fish && u > 0.9;
+        if (held) {
+            g.save();
+            g.beginPath();
+            g.rect(0, 0, 960, 510);
+            g.clip();
+            CellGrid.stamp(g, band, grip - 24, 354 + down * 3, 3);
+            g.restore();
+        }
         if (!on) {
             return;
         }
@@ -97,7 +108,12 @@ final class WreckTitleArt {
             g.drawImage(arm.image(), 804, 351 + down * 3, arm.grid().wide * 3, arm.grid().high * 3);
             g.setGlobalAlpha(1);
             if (fish) {
-                SettingsSea.swimmer(g, prey.species(), prey.skin(), x, y, prey.wide(), right, 0.7 * dim, t);
+                SettingsSea.swimmer(g, prey.species(), prey.skin(), x, y, prey.wide(), true, 0.7 * dim, t);
+            }
+            if (held) {
+                g.setGlobalAlpha(0.5 * dim);
+                CellGrid.stamp(g, band, grip - 24, 354 + down * 3, 3);
+                g.setGlobalAlpha(1);
             }
             g.restore();
         }
@@ -537,6 +553,26 @@ final class WreckTitleArt {
             g.put(x, 51, Solid.c("#f8fce8"));
             g.put(x + 1, 52, Solid.c("#f8fce8"));
         }
+    }
+
+    /** How far the arm's hook has swayed at {@code t}, in pixels, in step with its cached picture. */
+    static int sway(double t, int turn) {
+        return (int) Math.round(TitleArt.wave((int) (t * 10) % 80 / 10.0, 1, turn) * 3) * 3;
+    }
+
+    /** The turn of an arm round a caught body: down over its middle and back underneath. */
+    static CellGrid grip(int turn) {
+        CellGrid g = new CellGrid(16, 22);
+        double mid = turn < 0 ? 0 : 15;
+        double side = turn < 0 ? 1 : -1;
+        double[] loop = bez(2.1, 1.3, mid + side * 9, 3, mid + side * 6, 7, mid + side * 7, 15, mid + side * 11,
+                18);
+        rod3(g, "#a83420", true, loop);
+        for (int i = 6; i <= 18; i += 6) {
+            egg(g, "#f6c9a8", loop[i * 3] - side * 0.3, loop[i * 3 + 1], 0.6, 0.6);
+        }
+        finish(g, INK);
+        return g;
     }
 
     /** One of the kraken's arms curling out of the water, drawn as its meat is; {@code turn} mirrors it. */
